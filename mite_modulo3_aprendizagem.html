@@ -1,0 +1,600 @@
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=DM+Sans:wght@400;500;600&display=swap');
+*{box-sizing:border-box;margin:0;padding:0;}
+.env{font-family:'DM Sans',sans-serif;background:#06101d;min-height:100vh;color:#c8d8ee;}
+
+/* TOPBAR */
+.topbar{background:#0a1628;border-bottom:1px solid #152236;padding:12px 24px;display:flex;align-items:center;gap:16px;}
+.tb-logo{display:flex;align-items:center;gap:8px;}
+.tb-icon{width:32px;height:32px;background:#1a3a6a;border-radius:9px;display:flex;align-items:center;justify-content:center;}
+.tb-title{font-family:'Playfair Display',serif;font-size:16px;color:#fff;}
+.tb-nav{display:flex;gap:4px;margin-left:16px;}
+.tb-navbtn{background:none;border:none;padding:6px 14px;border-radius:7px;font-size:13px;color:#4d6a8a;cursor:pointer;font-family:'DM Sans',sans-serif;transition:all 0.18s;}
+.tb-navbtn.active,.tb-navbtn:hover{background:#152236;color:#c8d8ee;}
+.tb-right{margin-left:auto;display:flex;align-items:center;gap:14px;}
+.pts-badge{display:flex;align-items:center;gap:6px;background:#1a3a6a;border:1px solid #2d5a9a;border-radius:20px;padding:5px 14px;font-size:13px;font-weight:600;color:#5ba3ff;}
+.pts-badge svg{flex-shrink:0;}
+.avatar-tb{width:32px;height:32px;background:#1d4a8a;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:600;color:#82aaff;}
+
+/* HERO BANNER */
+.hero{background:#0a1628;border-bottom:1px solid #152236;padding:28px 24px 24px;}
+.hero-inner{max-width:900px;margin:0 auto;display:flex;align-items:center;gap:24px;}
+.hero-text{flex:1;}
+.hero-tag{display:inline-block;font-size:11px;font-weight:600;letter-spacing:0.07em;color:#f59e0b;background:rgba(245,158,11,0.1);border:1px solid rgba(245,158,11,0.2);border-radius:20px;padding:3px 12px;margin-bottom:10px;}
+.hero-text h1{font-family:'Playfair Display',serif;font-size:clamp(20px,3vw,28px);color:#fff;margin-bottom:8px;line-height:1.25;}
+.hero-text p{font-size:13px;color:#4d6a8a;line-height:1.6;margin-bottom:16px;}
+.hero-progress-wrap{display:flex;align-items:center;gap:10px;margin-bottom:14px;}
+.hero-progress-bar{flex:1;height:6px;background:#152236;border-radius:3px;overflow:hidden;}
+.hero-progress-fill{height:100%;background:#3884ff;border-radius:3px;transition:width 0.5s ease;}
+.hero-pct{font-size:12px;color:#5ba3ff;font-weight:600;white-space:nowrap;}
+.hero-btns{display:flex;gap:10px;}
+.btn-primary{background:#1f6feb;border:none;border-radius:9px;padding:10px 20px;font-size:13px;font-weight:600;color:#fff;cursor:pointer;font-family:'DM Sans',sans-serif;display:flex;align-items:center;gap:6px;transition:background 0.2s;}
+.btn-primary:hover{background:#2d7df5;}
+.btn-ghost{background:none;border:1px solid #1e3255;border-radius:9px;padding:10px 18px;font-size:13px;color:#4d6a8a;cursor:pointer;font-family:'DM Sans',sans-serif;transition:all 0.2s;}
+.btn-ghost:hover{border-color:#3884ff;color:#5ba3ff;}
+.hero-stats{display:flex;flex-direction:column;gap:10px;flex-shrink:0;}
+.hstat{background:#0f1e35;border:1px solid #1a2d50;border-radius:10px;padding:12px 18px;text-align:center;min-width:90px;}
+.hstat-val{font-size:20px;font-weight:600;color:#fff;}
+.hstat-lbl{font-size:11px;color:#4d6a8a;margin-top:2px;}
+
+/* TABS */
+.tabs-wrap{max-width:900px;margin:0 auto;padding:0 24px;}
+.tabs{display:flex;gap:0;border-bottom:1px solid #152236;margin-top:24px;}
+.tab{background:none;border:none;padding:10px 20px;font-size:13px;color:#4d6a8a;cursor:pointer;font-family:'DM Sans',sans-serif;border-bottom:2px solid transparent;transition:all 0.18s;margin-bottom:-1px;}
+.tab.active{color:#5ba3ff;border-bottom-color:#3884ff;}
+.tab:hover:not(.active){color:#8ba3c4;}
+
+/* MAIN */
+.main{max-width:900px;margin:0 auto;padding:24px 24px 60px;}
+
+/* SEÇÃO CATÁLOGO */
+.section-title{font-size:13px;font-weight:600;color:#8ba3c4;letter-spacing:0.05em;margin-bottom:14px;display:flex;align-items:center;gap:8px;}
+.section-title span{font-size:11px;color:#2a3f5a;font-weight:400;}
+
+/* GRID MÓDULOS */
+.modules-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px;margin-bottom:32px;}
+.mod-card{background:#0d1b2e;border:1px solid #1a2d50;border-radius:14px;overflow:hidden;cursor:pointer;transition:border-color 0.2s,transform 0.15s;}
+.mod-card:hover{border-color:#3884ff;transform:translateY(-2px);}
+.mod-card.locked{opacity:0.5;cursor:not-allowed;}
+.mod-card.locked:hover{transform:none;border-color:#1a2d50;}
+.mod-thumb{height:100px;display:flex;align-items:center;justify-content:center;font-size:32px;position:relative;}
+.mod-lock{position:absolute;top:8px;right:8px;background:rgba(0,0,0,0.5);border-radius:6px;padding:3px 6px;font-size:10px;color:#4d6a8a;}
+.mod-done-badge{position:absolute;top:8px;right:8px;background:rgba(34,197,94,0.15);border:1px solid rgba(34,197,94,0.3);border-radius:6px;padding:2px 8px;font-size:10px;color:#22c55e;font-weight:600;}
+.mod-body{padding:12px 14px;}
+.mod-num{font-size:10px;color:#2a3f5a;letter-spacing:0.06em;margin-bottom:3px;}
+.mod-title{font-size:13px;font-weight:600;color:#c8d8ee;margin-bottom:6px;line-height:1.3;}
+.mod-meta{display:flex;align-items:center;justify-content:space-between;}
+.mod-type{font-size:10px;color:#4d6a8a;}
+.mod-pts{font-size:11px;font-weight:600;color:#f59e0b;}
+.mod-prog{height:3px;background:#152236;border-radius:2px;margin-top:8px;overflow:hidden;}
+.mod-prog-fill{height:100%;border-radius:2px;transition:width 0.4s;}
+
+/* CONTEÚDO DETALHADO */
+.content-detail{background:#0d1b2e;border:1px solid #1a2d50;border-radius:16px;padding:24px;margin-bottom:24px;display:none;}
+.content-detail.show{display:block;}
+.cd-head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-bottom:18px;}
+.cd-close{background:none;border:none;color:#4d6a8a;font-size:22px;cursor:pointer;padding:0;line-height:1;flex-shrink:0;}
+.cd-close:hover{color:#e24b4a;}
+.cd-title{font-size:17px;font-weight:600;color:#d0e0ff;margin-bottom:4px;}
+.cd-sub{font-size:12px;color:#4d6a8a;}
+.cd-items{display:flex;flex-direction:column;gap:8px;}
+.cd-item{display:flex;align-items:center;gap:12px;padding:10px 14px;background:#060e1a;border:1px solid #1a2d50;border-radius:10px;cursor:pointer;transition:border-color 0.18s;}
+.cd-item:hover{border-color:#3884ff;}
+.cd-item.done{border-color:rgba(34,197,94,0.2);}
+.cd-icon{width:32px;height:32px;border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.ci-video{background:rgba(56,132,255,0.12);}
+.ci-article{background:rgba(245,158,11,0.1);}
+.ci-podcast{background:rgba(168,85,247,0.1);}
+.ci-quiz{background:rgba(34,197,94,0.1);}
+.cd-info{flex:1;}
+.cd-item-title{font-size:13px;font-weight:500;color:#c8d8ee;}
+.cd-item-meta{font-size:11px;color:#4d6a8a;margin-top:2px;}
+.cd-item-pts{font-size:11px;font-weight:600;color:#f59e0b;white-space:nowrap;}
+.cd-check{width:18px;height:18px;border-radius:50%;border:1px solid #1e3255;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.cd-check.done{background:rgba(34,197,94,0.15);border-color:#22c55e;}
+
+/* QUIZ MODAL */
+.quiz-modal-bg{display:none;min-height:480px;background:rgba(0,0,0,0.65);align-items:center;justify-content:center;padding:16px;}
+.quiz-modal-bg.show{display:flex;}
+.quiz-box{background:#0d1b2e;border:1px solid #1e3255;border-radius:18px;padding:28px;max-width:500px;width:100%;}
+.qz-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;}
+.qz-title{font-size:15px;font-weight:600;color:#d0e0ff;}
+.qz-close{background:none;border:none;color:#4d6a8a;font-size:20px;cursor:pointer;}
+.qz-q{font-size:14px;color:#c8d8ee;line-height:1.6;margin-bottom:18px;}
+.qz-opts{display:flex;flex-direction:column;gap:8px;margin-bottom:18px;}
+.qz-opt{background:#060e1a;border:1px solid #1e3255;border-radius:9px;padding:11px 16px;font-size:13px;color:#8ba3c4;cursor:pointer;font-family:'DM Sans',sans-serif;text-align:left;transition:all 0.15s;}
+.qz-opt:hover{border-color:#3884ff;color:#c8d8ee;}
+.qz-opt.correct{border-color:#22c55e;background:rgba(34,197,94,0.08);color:#22c55e;}
+.qz-opt.wrong{border-color:#e24b4a;background:rgba(226,75,74,0.07);color:#e24b4a;}
+.qz-feedback{font-size:13px;padding:10px 14px;border-radius:8px;margin-bottom:14px;display:none;}
+.qz-feedback.show{display:block;}
+.qz-feedback.ok{background:rgba(34,197,94,0.08);border:1px solid rgba(34,197,94,0.2);color:#22c55e;}
+.qz-feedback.nok{background:rgba(226,75,74,0.07);border:1px solid rgba(226,75,74,0.15);color:#e24b4a;}
+.qz-next{width:100%;background:#1f6feb;border:none;border-radius:9px;padding:12px;font-size:14px;font-weight:600;color:#fff;cursor:pointer;font-family:'DM Sans',sans-serif;display:none;}
+.qz-next.show{display:block;}
+.qz-next:hover{background:#2d7df5;}
+
+/* GAMIFICAÇÃO */
+.gami-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:28px;}
+.gami-card{background:#0d1b2e;border:1px solid #1a2d50;border-radius:14px;padding:18px;}
+.gami-title{font-size:12px;color:#4d6a8a;letter-spacing:0.05em;margin-bottom:14px;}
+
+/* MEDALHAS */
+.medals-wrap{display:flex;flex-wrap:wrap;gap:10px;}
+.medal{display:flex;flex-direction:column;align-items:center;gap:4px;opacity:0.35;}
+.medal.earned{opacity:1;}
+.medal-icon{width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:20px;border:2px solid transparent;}
+.medal.earned .medal-icon{border-color:#f59e0b;}
+.medal-lbl{font-size:10px;color:#4d6a8a;text-align:center;}
+.medal.earned .medal-lbl{color:#f59e0b;}
+
+/* RANKING */
+.rank-list{display:flex;flex-direction:column;gap:6px;}
+.rank-item{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:9px;background:#060e1a;}
+.rank-item.me{background:#0f1e35;border:1px solid #2d5a9a;}
+.rank-pos{font-size:12px;font-weight:600;color:#2a3f5a;width:18px;text-align:center;flex-shrink:0;}
+.rank-pos.top1{color:#f59e0b;}
+.rank-pos.top2{color:#c8d8ee;}
+.rank-pos.top3{color:#cd7c4a;}
+.rank-av{width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:600;flex-shrink:0;}
+.rank-name{flex:1;font-size:13px;color:#c8d8ee;}
+.rank-pts{font-size:12px;font-weight:600;color:#5ba3ff;}
+
+/* XP BAR */
+.xp-wrap{margin-bottom:12px;}
+.xp-row{display:flex;justify-content:space-between;font-size:12px;color:#4d6a8a;margin-bottom:6px;}
+.xp-bar{height:8px;background:#152236;border-radius:4px;overflow:hidden;}
+.xp-fill{height:100%;background:#3884ff;border-radius:4px;transition:width 0.6s ease;}
+.xp-lvl{display:flex;align-items:center;gap:8px;margin-top:10px;}
+.lvl-badge{background:#1a3a6a;border:1px solid #2d5a9a;border-radius:20px;padding:4px 14px;font-size:12px;font-weight:600;color:#82aaff;}
+
+/* TOAST */
+.toast{position:absolute;bottom:20px;right:20px;background:#0d3a1a;border:1px solid #22c55e;border-radius:10px;padding:11px 18px;font-size:13px;color:#22c55e;display:none;z-index:50;}
+.toast.show{display:block;}
+
+@media(max-width:600px){
+  .modules-grid{grid-template-columns:1fr 1fr;}
+  .gami-grid{grid-template-columns:1fr;}
+  .hero-stats{flex-direction:row;flex-wrap:wrap;}
+  .hero-inner{flex-direction:column;}
+  .tb-nav{display:none;}
+}
+</style>
+
+<div class="env" id="app">
+
+<!-- TOPBAR -->
+<div class="topbar">
+  <div class="tb-logo">
+    <div class="tb-icon">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#5ba3ff" stroke-width="2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+    </div>
+    <span class="tb-title">MITE</span>
+  </div>
+  <div class="tb-nav">
+    <button class="tb-navbtn active" onclick="showTab('catalogo',this)">Catálogo</button>
+    <button class="tb-navbtn" onclick="showTab('gamificacao',this)">Conquistas</button>
+    <button class="tb-navbtn" onclick="showTab('ranking',this)">Ranking</button>
+  </div>
+  <div class="tb-right">
+    <div class="pts-badge">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="#f59e0b" stroke="none"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+      <span id="totalPts">340</span> pts
+    </div>
+    <div class="avatar-tb">AC</div>
+  </div>
+</div>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-inner">
+    <div class="hero-text">
+      <div class="hero-tag">Em andamento</div>
+      <h1>Inovação Tecnológica<br>em Educação</h1>
+      <p>Continue de onde parou. Seu próximo conteúdo está esperando.</p>
+      <div class="hero-progress-wrap">
+        <div class="hero-progress-bar"><div class="hero-progress-fill" id="globalBar" style="width:34%"></div></div>
+        <span class="hero-pct" id="globalPct">34%</span>
+      </div>
+      <div class="hero-btns">
+        <button class="btn-primary" onclick="openNextContent()">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+          Continuar
+        </button>
+        <button class="btn-ghost" onclick="showTab('catalogo', document.querySelector('.tb-navbtn'))">Ver catálogo</button>
+      </div>
+    </div>
+    <div class="hero-stats">
+      <div class="hstat"><div class="hstat-val" id="hModOk">2</div><div class="hstat-lbl">módulos concluídos</div></div>
+      <div class="hstat"><div class="hstat-val" id="hItOk">8</div><div class="hstat-lbl">conteúdos feitos</div></div>
+      <div class="hstat"><div class="hstat-val" style="color:#f59e0b;" id="hPts">340</div><div class="hstat-lbl">pontos XP</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- TABS BODY -->
+<div class="tabs-wrap">
+  <div class="tabs">
+    <button class="tab active" id="tab-catalogo" onclick="showTab('catalogo',this)">Catálogo de módulos</button>
+    <button class="tab" id="tab-gamificacao" onclick="showTab('gamificacao',this)">Conquistas e medalhas</button>
+    <button class="tab" id="tab-ranking" onclick="showTab('ranking',this)">Ranking</button>
+  </div>
+</div>
+
+<div class="main">
+
+<!-- CATÁLOGO -->
+<div id="view-catalogo">
+  <div class="section-title">Módulos temáticos <span>5 módulos · 23 conteúdos</span></div>
+  <div class="modules-grid" id="modulesGrid"></div>
+
+  <!-- DETALHE DO MÓDULO -->
+  <div class="content-detail" id="contentDetail">
+    <div class="cd-head">
+      <div>
+        <div class="cd-title" id="cdTitle"></div>
+        <div class="cd-sub" id="cdSub"></div>
+      </div>
+      <button class="cd-close" onclick="closeDetail()">×</button>
+    </div>
+    <div class="cd-items" id="cdItems"></div>
+  </div>
+</div>
+
+<!-- CONQUISTAS -->
+<div id="view-gamificacao" style="display:none;">
+  <div class="gami-grid">
+    <div class="gami-card">
+      <div class="gami-title">Nível e XP</div>
+      <div class="xp-wrap">
+        <div class="xp-row"><span>Nível <strong id="xpLvlNum">3</strong></span><span id="xpCurr">340 / 500 XP</span></div>
+        <div class="xp-bar"><div class="xp-fill" id="xpFill" style="width:68%"></div></div>
+      </div>
+      <div class="xp-lvl">
+        <div class="lvl-badge" id="lvlBadge">Explorador</div>
+        <span style="font-size:12px;color:#4d6a8a;">próximo: Inovador</span>
+      </div>
+    </div>
+    <div class="gami-card">
+      <div class="gami-title">Resumo de pontuação</div>
+      <div style="display:flex;flex-direction:column;gap:7px;">
+        <div style="display:flex;justify-content:space-between;font-size:13px;"><span style="color:#4d6a8a;">Conteúdos concluídos</span><span style="color:#c8d8ee;font-weight:600;" id="sumCont">8 × 20 pts</span></div>
+        <div style="display:flex;justify-content:space-between;font-size:13px;"><span style="color:#4d6a8a;">Quizzes acertados</span><span style="color:#c8d8ee;font-weight:600;">3 × 40 pts</span></div>
+        <div style="display:flex;justify-content:space-between;font-size:13px;"><span style="color:#4d6a8a;">Módulos completos</span><span style="color:#c8d8ee;font-weight:600;">2 × 60 pts</span></div>
+        <div style="border-top:1px solid #152236;padding-top:7px;display:flex;justify-content:space-between;font-size:14px;font-weight:600;"><span style="color:#5ba3ff;">Total</span><span style="color:#f59e0b;" id="sumTotal">340 pts</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="gami-card" style="margin-bottom:20px;">
+    <div class="gami-title">Medalhas conquistadas</div>
+    <div class="medals-wrap" id="medalsWrap"></div>
+  </div>
+</div>
+
+<!-- RANKING -->
+<div id="view-ranking" style="display:none;">
+  <div class="section-title">Ranking geral <span>turma atual</span></div>
+  <div class="rank-list" id="rankList"></div>
+</div>
+
+</div>
+
+<!-- QUIZ MODAL -->
+<div class="quiz-modal-bg" id="quizBg">
+  <div class="quiz-box">
+    <div class="qz-head">
+      <div class="qz-title" id="qzTitle">Quiz</div>
+      <button class="qz-close" onclick="closeQuiz()">×</button>
+    </div>
+    <div class="qz-q" id="qzQ"></div>
+    <div class="qz-opts" id="qzOpts"></div>
+    <div class="qz-feedback" id="qzFeedback"></div>
+    <button class="qz-next" id="qzNext" onclick="nextQuiz()">Próxima pergunta</button>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+</div>
+
+<script>
+const MODULOS = [
+  {id:1,emoji:'🚀',color:'#1a3a6a',titulo:'Fundamentos da Inovação',sub:'Conceitos, histórico e bases',tipo:'Vídeos + Artigos',pts:160,prog:100,done:true,
+   items:[
+    {tipo:'video',titulo:'O que é inovação em educação?',dur:'18 min',pts:20,done:true},
+    {tipo:'article',titulo:'Histórico das tecnologias educacionais',dur:'12 min',pts:20,done:true},
+    {tipo:'podcast',titulo:'Entrevista: inovação na prática',dur:'24 min',pts:20,done:true},
+    {tipo:'quiz',titulo:'Quiz — Fundamentos',dur:'5 questões',pts:40,done:true},
+   ]},
+  {id:2,emoji:'🧠',color:'#1a2a5a',titulo:'Tecnologias Digitais na Sala de Aula',sub:'Ferramentas e metodologias ativas',tipo:'Vídeos + Quiz',pts:160,prog:75,done:false,
+   items:[
+    {tipo:'video',titulo:'Metodologias ativas com tecnologia',dur:'22 min',pts:20,done:true},
+    {tipo:'article',titulo:'Google Workspace para educadores',dur:'15 min',pts:20,done:true},
+    {tipo:'video',titulo:'Sala de aula invertida na prática',dur:'19 min',pts:20,done:false},
+    {tipo:'quiz',titulo:'Quiz — Tecnologias Digitais',dur:'5 questões',pts:40,done:false},
+   ]},
+  {id:3,emoji:'🎮',color:'#1a2a3a',titulo:'Gamificação na Educação',sub:'Engajamento e aprendizagem ativa',tipo:'Vídeos + Podcast',pts:160,prog:0,done:false,
+   items:[
+    {tipo:'video',titulo:'Princípios da gamificação',dur:'20 min',pts:20,done:false},
+    {tipo:'article',titulo:'Casos de sucesso no Brasil',dur:'10 min',pts:20,done:false},
+    {tipo:'podcast',titulo:'Design de experiência educacional',dur:'30 min',pts:20,done:false},
+    {tipo:'quiz',titulo:'Quiz — Gamificação',dur:'5 questões',pts:40,done:false},
+   ]},
+  {id:4,emoji:'🤖',color:'#0f2030',titulo:'Inteligência Artificial na Educação',sub:'IA, chatbots e personalização',tipo:'Artigos + Quiz',pts:160,prog:0,done:false,locked:true,
+   items:[
+    {tipo:'article',titulo:'IA generativa para professores',dur:'18 min',pts:20,done:false},
+    {tipo:'video',titulo:'Chatbots educacionais',dur:'25 min',pts:20,done:false},
+    {tipo:'article',titulo:'Personalização de trilhas com IA',dur:'14 min',pts:20,done:false},
+    {tipo:'quiz',titulo:'Quiz — IA na Educação',dur:'5 questões',pts:40,done:false},
+   ]},
+  {id:5,emoji:'📊',color:'#0f1a28',titulo:'Gestão e Avaliação da Inovação',sub:'Métricas, dados e resultados',tipo:'Artigos + Vídeos',pts:160,prog:0,done:false,locked:true,
+   items:[
+    {tipo:'video',titulo:'KPIs em projetos educacionais',dur:'17 min',pts:20,done:false},
+    {tipo:'article',titulo:'Avaliação por competências',dur:'12 min',pts:20,done:false},
+    {tipo:'podcast',titulo:'Gestão de inovação institucional',dur:'28 min',pts:20,done:false},
+    {tipo:'quiz',titulo:'Quiz — Gestão da Inovação',dur:'5 questões',pts:40,done:false},
+   ]},
+];
+
+const MEDALS = [
+  {id:'primeiro',icon:'🏅',label:'Primeiro passo',cond:pts=>pts>=20,earned:true},
+  {id:'desbravador',icon:'🔥',label:'Desbravador',cond:pts=>pts>=100,earned:true},
+  {id:'explorador',icon:'🌟',label:'Explorador',cond:pts=>pts>=300,earned:true},
+  {id:'inovador',icon:'💡',label:'Inovador',cond:pts=>pts>=500,earned:false},
+  {id:'mestre',icon:'🎓',label:'Mestre MITE',cond:pts=>pts>=800,earned:false},
+  {id:'campeao',icon:'🏆',label:'Campeão',cond:pts=>pts>=1000,earned:false},
+];
+
+const RANKING = [
+  {nome:'Carlos M.',pts:520,me:false},
+  {nome:'Ana F.',pts:480,me:false},
+  {nome:'Ana Castro',pts:340,me:true},
+  {nome:'Beatriz L.',pts:280,me:false},
+  {nome:'Pedro S.',pts:210,me:false},
+  {nome:'Mariana C.',pts:120,me:false},
+];
+
+const QUIZZES = [
+  {q:'Qual das alternativas define melhor "inovação em educação"?',opts:['Uso de lousa digital no ensino','Transformação de práticas pedagógicas com ou sem tecnologia','Compra de equipamentos modernos','Substituição de professores por máquinas'],corr:1,exp:'Inovação em educação vai além da tecnologia — trata-se de transformar práticas e resultados.'},
+  {q:'O que caracteriza a "sala de aula invertida"?',opts:['O professor leciona no final da aula','O aluno estuda o conteúdo em casa e pratica na escola','A sala é reorganizada fisicamente','Aulas acontecem ao ar livre'],corr:1,exp:'Na sala invertida, o conteúdo teórico é estudado antes, liberando o tempo em sala para prática.'},
+  {q:'Qual elemento NÃO faz parte da gamificação educacional?',opts:['Pontuação e rankings','Medalhas e recompensas','Provas surpresa sem aviso','Missões e desafios progressivos'],corr:2,exp:'Provas surpresa geram ansiedade e não fazem parte dos princípios de gamificação.'},
+];
+
+let pts = 340;
+let activeModId = null;
+let quizIdx = 0;
+let currentQuiz = null;
+
+function typeColor(t){
+  if(t==='video') return '#1a3a6a';
+  if(t==='article') return '#3a2800';
+  if(t==='podcast') return '#2a1a5a';
+  return '#0a3a1a';
+}
+function typeIconSvg(t){
+  if(t==='video') return `<svg width="14" height="14" viewBox="0 0 24 24" fill="#5ba3ff" stroke="none"><polygon points="5 3 19 12 5 21 5 3"/></svg>`;
+  if(t==='article') return `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>`;
+  if(t==='podcast') return `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#a855f7" stroke-width="2"><circle cx="12" cy="12" r="2"/><path d="M16.24 7.76a6 6 0 0 1 0 8.49"/><path d="M7.76 7.76a6 6 0 0 0 0 8.49"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/><path d="M4.93 4.93a10 10 0 0 0 0 14.14"/></svg>`;
+  return `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#22c55e" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>`;
+}
+function ciClass(t){if(t==='video')return 'ci-video';if(t==='article')return 'ci-article';if(t==='podcast')return 'ci-podcast';return 'ci-quiz';}
+
+function renderModules(){
+  const g = document.getElementById('modulesGrid');
+  g.innerHTML = MODULOS.map(m=>`
+    <div class="mod-card${m.locked?' locked':''}" onclick="${m.locked?'showToast(\'Complete o módulo anterior primeiro.\',true)':'openDetail('+m.id+')'}">
+      <div class="mod-thumb" style="background:${m.color};">
+        <span style="font-size:34px;">${m.emoji}</span>
+        ${m.done?'<div class="mod-done-badge">Concluído</div>':(m.locked?'<div class="mod-lock">🔒</div>':'')}
+      </div>
+      <div class="mod-body">
+        <div class="mod-num">MÓDULO ${m.id}</div>
+        <div class="mod-title">${m.titulo}</div>
+        <div class="mod-meta">
+          <span class="mod-type">${m.tipo}</span>
+          <span class="mod-pts">+${m.pts} pts</span>
+        </div>
+        <div class="mod-prog"><div class="mod-prog-fill" style="width:${m.prog}%;background:${m.prog===100?'#22c55e':'#3884ff'};"></div></div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function openDetail(id){
+  const m = MODULOS.find(x=>x.id===id);
+  if(!m||m.locked) return;
+  activeModId = id;
+  document.getElementById('cdTitle').textContent = m.titulo;
+  document.getElementById('cdSub').textContent = `${m.items.length} conteúdos · ${m.pts} pts disponíveis`;
+  document.getElementById('cdItems').innerHTML = m.items.map((item,i)=>`
+    <div class="cd-item${item.done?' done':''}" onclick="handleItem(${id},${i})">
+      <div class="cd-icon ${ciClass(item.tipo)}">${typeIconSvg(item.tipo)}</div>
+      <div class="cd-info">
+        <div class="cd-item-title">${item.titulo}</div>
+        <div class="cd-item-meta">${item.tipo.charAt(0).toUpperCase()+item.tipo.slice(1)} · ${item.dur}</div>
+      </div>
+      <span class="cd-item-pts">+${item.pts}</span>
+      <div class="cd-check${item.done?' done':''}">
+        ${item.done?`<svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#22c55e" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>`:''}
+      </div>
+    </div>
+  `).join('');
+  const det = document.getElementById('contentDetail');
+  det.classList.add('show');
+  det.scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+
+function closeDetail(){
+  document.getElementById('contentDetail').classList.remove('show');
+}
+
+function handleItem(modId, itemIdx){
+  const m = MODULOS.find(x=>x.id===modId);
+  const item = m.items[itemIdx];
+  if(item.done) return;
+  if(item.tipo==='quiz'){
+    openQuiz(m.titulo);
+    return;
+  }
+  item.done = true;
+  pts += item.pts;
+  updateGlobal();
+  openDetail(modId);
+  showToast('+'+item.pts+' pts — conteúdo concluído!');
+}
+
+function openNextContent(){
+  for(const m of MODULOS){
+    if(!m.locked){
+      const next = m.items.find(i=>!i.done);
+      if(next){ openDetail(m.id); return; }
+    }
+  }
+  showToast('Parabéns! Todos os conteúdos foram concluídos.');
+}
+
+const QUIZ_DATA = QUIZZES;
+let quizAnswered = false;
+
+function openQuiz(modTitulo){
+  quizIdx = 0;
+  currentQuiz = QUIZ_DATA;
+  renderQuizQ();
+  document.getElementById('quizBg').classList.add('show');
+  document.getElementById('qzTitle').textContent = 'Quiz — '+modTitulo;
+}
+
+function renderQuizQ(){
+  quizAnswered = false;
+  const q = currentQuiz[quizIdx % currentQuiz.length];
+  document.getElementById('qzQ').textContent = q.q;
+  document.getElementById('qzOpts').innerHTML = q.opts.map((o,i)=>
+    `<button class="qz-opt" onclick="answerQuiz(${i})">${o}</button>`
+  ).join('');
+  const fb = document.getElementById('qzFeedback');
+  fb.className='qz-feedback';fb.textContent='';
+  const nx = document.getElementById('qzNext');
+  nx.className='qz-next';
+  nx.textContent = quizIdx+1 < currentQuiz.length ? 'Próxima pergunta' : 'Finalizar quiz';
+}
+
+function answerQuiz(idx){
+  if(quizAnswered) return;
+  quizAnswered = true;
+  const q = currentQuiz[quizIdx % currentQuiz.length];
+  const opts = document.querySelectorAll('.qz-opt');
+  opts[q.corr].classList.add('correct');
+  const ok = idx===q.corr;
+  if(!ok) opts[idx].classList.add('wrong');
+  const fb = document.getElementById('qzFeedback');
+  fb.className = 'qz-feedback show '+(ok?'ok':'nok');
+  fb.textContent = ok ? '✓ Correto! '+q.exp : '✗ Incorreto. '+q.exp;
+  if(ok){ pts+=40; updateGlobal(); }
+  document.getElementById('qzNext').classList.add('show');
+}
+
+function nextQuiz(){
+  quizIdx++;
+  if(quizIdx >= currentQuiz.length){
+    closeQuiz();
+    const m = MODULOS.find(x=>x.id===activeModId);
+    if(m){
+      const qi = m.items.find(x=>x.tipo==='quiz');
+      if(qi&&!qi.done){ qi.done=true; }
+      checkModuleDone(m);
+      openDetail(m.id);
+    }
+    showToast('Quiz concluído! +40 pts');
+    return;
+  }
+  renderQuizQ();
+}
+
+function closeQuiz(){ document.getElementById('quizBg').classList.remove('show'); }
+
+function checkModuleDone(m){
+  if(m.items.every(i=>i.done)&&!m.done){
+    m.done=true; m.prog=100;
+    pts+=60;
+    updateGlobal();
+    showToast('Módulo "'+m.titulo+'" concluído! +60 pts bônus');
+    if(m.id<MODULOS.length) MODULOS[m.id].locked=false;
+  }
+}
+
+function updateGlobal(){
+  document.getElementById('totalPts').textContent=pts;
+  document.getElementById('hPts').textContent=pts;
+  document.getElementById('sumTotal').textContent=pts+' pts';
+  const done = MODULOS.reduce((acc,m)=>acc+m.items.filter(i=>i.done).length,0);
+  const total = MODULOS.reduce((acc,m)=>acc+m.items.length,0);
+  const pct = Math.round(done/total*100);
+  document.getElementById('globalBar').style.width=pct+'%';
+  document.getElementById('globalPct').textContent=pct+'%';
+  document.getElementById('hItOk').textContent=done;
+  document.getElementById('hModOk').textContent=MODULOS.filter(m=>m.done).length;
+  const lvl = pts<100?1:pts<300?2:pts<500?3:pts<800?4:5;
+  const lvlNames=['Iniciante','Aprendiz','Explorador','Inovador','Mestre'];
+  const lvlMax=[100,300,500,800,1000];
+  const lvlMin=[0,100,300,500,800];
+  document.getElementById('xpLvlNum').textContent=lvl;
+  document.getElementById('lvlBadge').textContent=lvlNames[lvl-1];
+  const xpPct=Math.round((pts-lvlMin[lvl-1])/(lvlMax[lvl-1]-lvlMin[lvl-1])*100);
+  document.getElementById('xpFill').style.width=Math.min(xpPct,100)+'%';
+  document.getElementById('xpCurr').textContent=pts+' / '+lvlMax[lvl-1]+' XP';
+  renderMedals();
+  renderRanking();
+  renderModules();
+}
+
+function renderMedals(){
+  const w=document.getElementById('medalsWrap');
+  if(!w)return;
+  w.innerHTML=MEDALS.map(m=>`
+    <div class="medal${(m.cond(pts)||m.earned)?' earned':''}">
+      <div class="medal-icon" style="background:${(m.cond(pts)||m.earned)?'rgba(245,158,11,0.1)':'#0f1a2e'}">${m.icon}</div>
+      <div class="medal-lbl">${m.label}</div>
+    </div>
+  `).join('');
+}
+
+function renderRanking(){
+  const rl=document.getElementById('rankList');
+  if(!rl)return;
+  const sorted=[...RANKING];
+  const myIdx=sorted.findIndex(x=>x.me);
+  sorted[myIdx]={...sorted[myIdx],pts};
+  sorted.sort((a,b)=>b.pts-a.pts);
+  const posColors=['top1','top2','top3'];
+  rl.innerHTML=sorted.map((r,i)=>`
+    <div class="rank-item${r.me?' me':''}">
+      <span class="rank-pos ${i<3?posColors[i]:''}">${i+1}</span>
+      <div class="rank-av" style="background:${r.me?'#1d4a8a':'#1a2d50'};color:${r.me?'#82aaff':'#4d6a8a'};">${r.nome.split(' ').map(x=>x[0]).join('').slice(0,2)}</div>
+      <span class="rank-name">${r.nome}${r.me?' (você)':''}</span>
+      <span class="rank-pts">${r.pts} pts</span>
+    </div>
+  `).join('');
+}
+
+function showTab(name, btn){
+  ['catalogo','gamificacao','ranking'].forEach(t=>{
+    const v=document.getElementById('view-'+t);
+    const tb=document.getElementById('tab-'+t);
+    if(v) v.style.display=t===name?'block':'none';
+    if(tb) tb.classList.toggle('active',t===name);
+  });
+  document.querySelectorAll('.tb-navbtn').forEach(b=>b.classList.remove('active'));
+}
+
+function showToast(msg,err){
+  const t=document.getElementById('toast');
+  t.textContent=msg;
+  t.className='toast'+(err?' err-toast':'')+' show';
+  setTimeout(()=>t.className='toast'+(err?' err-toast':''),3200);
+}
+
+renderModules();
+renderMedals();
+renderRanking();
+</script>
