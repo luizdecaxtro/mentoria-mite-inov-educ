@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MITE — Módulo 4: Chatbot Inteligente</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=DM+Sans:wght@400;500;600&display=swap');
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'DM Sans',sans-serif;background:#06101d;min-height:100vh;color:#c8d8ee;display:flex;flex-direction:column;}
+.cb-topbar{background:#0a1628;border-bottom:1px solid #152236;padding:12px 20px;display:flex;align-items:center;gap:12px;flex-shrink:0;}
+.cb-logo{width:34px;height:34px;background:#1a3a6a;border-radius:10px;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.cb-info{flex:1;}
+.cb-name{font-size:14px;font-weight:600;color:#d0e0ff;}
+.cb-status{display:flex;align-items:center;gap:5px;font-size:11px;color:#22c55e;margin-top:1px;}
+.cb-dot{width:6px;height:6px;background:#22c55e;border-radius:50%;animation:pulse 2s infinite;}
+@keyframes pulse{0%,100%{opacity:1;}50%{opacity:.35;}}
+.cb-badge{font-size:11px;background:rgba(56,132,255,0.12);border:1px solid rgba(56,132,255,0.2);border-radius:20px;padding:3px 12px;color:#5ba3ff;margin-left:auto;white-space:nowrap;}
+.cb-layout{display:flex;flex:1;min-height:0;}
+.cb-sidebar{width:220px;background:#080f1c;border-right:1px solid #152236;padding:16px;flex-shrink:0;display:flex;flex-direction:column;gap:14px;}
+.sb-section{font-size:10px;font-weight:600;color:#2a3f5a;letter-spacing:.07em;margin-bottom:6px;}
+.sb-chip{background:#0d1b2e;border:1px solid #1a2d50;border-radius:9px;padding:9px 12px;font-size:12px;color:#8ba3c4;cursor:pointer;transition:all .18s;line-height:1.4;}
+.sb-chip:hover{border-color:#3884ff;color:#c8d8ee;}
+.sb-divider{border:none;border-top:1px solid #152236;margin:2px 0;}
+.sb-stats{display:flex;flex-direction:column;gap:7px;}
+.sb-stat{display:flex;justify-content:space-between;font-size:11px;}
+.sb-stat span:first-child{color:#2a3f5a;}
+.sb-stat span:last-child{color:#5ba3ff;font-weight:600;}
+.cb-main{flex:1;display:flex;flex-direction:column;min-width:0;}
+.cb-msgs{flex:1;padding:20px 20px 8px;display:flex;flex-direction:column;gap:14px;overflow-y:auto;height:calc(100vh - 220px);}
+.msg{display:flex;gap:10px;align-items:flex-start;}
+.msg.user{flex-direction:row-reverse;}
+.msg-av{width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:600;flex-shrink:0;margin-top:2px;}
+.av-bot{background:#1a3a6a;color:#82aaff;}
+.av-user{background:#1d4a2a;color:#22c55e;}
+.msg-bubble{max-width:78%;padding:11px 15px;border-radius:14px;font-size:13px;line-height:1.65;}
+.msg.bot .msg-bubble{background:#0d1b2e;border:1px solid #1a2d50;color:#c8d8ee;border-radius:4px 14px 14px 14px;}
+.msg.user .msg-bubble{background:#1a3a6a;border:1px solid #2d5a9a;color:#d0e8ff;border-radius:14px 4px 14px 14px;}
+.msg-time{font-size:10px;color:#2a3f5a;margin-top:4px;display:block;}
+.msg.user .msg-time{text-align:right;}
+.typing-bubble{background:#0d1b2e;border:1px solid #1a2d50;border-radius:4px 14px 14px 14px;padding:12px 16px;display:inline-flex;gap:5px;align-items:center;}
+.typing-dot{width:7px;height:7px;background:#3884ff;border-radius:50%;animation:bounce .9s infinite;}
+.typing-dot:nth-child(2){animation-delay:.18s;}
+.typing-dot:nth-child(3){animation-delay:.36s;}
+@keyframes bounce{0%,60%,100%{transform:translateY(0);}30%{transform:translateY(-5px);}}
+.cb-input-area{padding:14px 20px 18px;border-top:1px solid #152236;background:#080f1c;flex-shrink:0;}
+.cb-suggestions{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:11px;}
+.sug-btn{background:none;border:1px solid #1a2d50;border-radius:20px;padding:5px 13px;font-size:11px;color:#4d6a8a;cursor:pointer;font-family:'DM Sans',sans-serif;transition:all .18s;white-space:nowrap;}
+.sug-btn:hover{border-color:#3884ff;color:#82aaff;}
+.cb-input-row{display:flex;gap:10px;align-items:flex-end;}
+.cb-textarea{flex:1;background:#0d1b2e;border:1px solid #1e3255;border-radius:12px;padding:11px 14px;font-size:13px;color:#c8d8ee;font-family:'DM Sans',sans-serif;outline:none;resize:none;min-height:44px;max-height:110px;line-height:1.5;transition:border-color .2s;}
+.cb-textarea:focus{border-color:#3884ff;}
+.cb-textarea::placeholder{color:#2a3f5a;}
+.cb-send{width:42px;height:42px;background:#1f6feb;border:none;border-radius:10px;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:background .2s;}
+.cb-send:hover{background:#2d7df5;}
+.cb-send:disabled{background:#1a2d50;cursor:not-allowed;}
+.cb-hint{font-size:11px;color:#1e3255;text-align:center;margin-top:8px;}
+@media(max-width:580px){.cb-sidebar{display:none;}.cb-msgs{height:calc(100vh - 200px);}}
+</style>
+</head>
+<body>
+
+<div class="cb-topbar">
+  <div class="cb-logo">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#5ba3ff" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+  </div>
+  <div class="cb-info">
+    <div class="cb-name">MITE Bot — Assistente Educacional</div>
+    <div class="cb-status"><span class="cb-dot"></span>Online agora · IA especializada</div>
+  </div>
+  <div class="cb-badge">Disponível 24h</div>
+</div>
+
+<div class="cb-layout">
+  <div class="cb-sidebar">
+    <div>
+      <div class="sb-section">Perguntas frequentes</div>
+      <div style="display:flex;flex-direction:column;gap:6px;">
+        <div class="sb-chip" onclick="sendSuggestion('O que é metodologia ativa?')">O que é metodologia ativa?</div>
+        <div class="sb-chip" onclick="sendSuggestion('Como usar gamificação em sala de aula?')">Como usar gamificação?</div>
+        <div class="sb-chip" onclick="sendSuggestion('Quais ferramentas digitais são essenciais para educadores?')">Ferramentas digitais essenciais</div>
+        <div class="sb-chip" onclick="sendSuggestion('O que é sala de aula invertida?')">Sala de aula invertida</div>
+        <div class="sb-chip" onclick="sendSuggestion('Como avaliar competências digitais?')">Avaliação por competências</div>
+        <div class="sb-chip" onclick="sendSuggestion('O que é BYOD na educação?')">BYOD na educação</div>
+      </div>
+    </div>
+    <hr class="sb-divider">
+    <div>
+      <div class="sb-section">Sessão atual</div>
+      <div class="sb-stats">
+        <div class="sb-stat"><span>Mensagens</span><span id="msgCount">1</span></div>
+        <div class="sb-stat"><span>Respostas</span><span id="resCount">1</span></div>
+        <div class="sb-stat"><span>Tempo online</span><span id="onlineTime">00:00</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="cb-main">
+    <div class="cb-msgs" id="msgList">
+      <div class="msg bot">
+        <div class="msg-av av-bot">MB</div>
+        <div>
+          <div class="msg-bubble">Olá! Sou o <strong>MITE Bot</strong>, seu assistente especializado em inovação tecnológica aplicada à educação. Estou aqui 24h para responder suas dúvidas sobre metodologias ativas, tecnologias digitais, gamificação, inteligência artificial na educação e muito mais.<br><br>Como posso te ajudar hoje?</div>
+          <span class="msg-time" id="initTime"></span>
+        </div>
+      </div>
+    </div>
+    <div class="cb-input-area">
+      <div class="cb-suggestions">
+        <button class="sug-btn" onclick="sendSuggestion('Como começar a inovar na minha escola?')">Como começar a inovar?</button>
+        <button class="sug-btn" onclick="sendSuggestion('Explique o conceito de EdTech')">O que é EdTech?</button>
+        <button class="sug-btn" onclick="sendSuggestion('Quais são as tendências em educação para os próximos anos?')">Tendências em educação</button>
+        <button class="sug-btn" onclick="sendSuggestion('Como integrar IA nas aulas?')">IA nas aulas</button>
+      </div>
+      <div class="cb-input-row">
+        <textarea class="cb-textarea" id="userInput" placeholder="Digite sua dúvida sobre inovação e tecnologia em educação..." rows="1" onkeydown="handleKey(event)" oninput="autoResize(this)"></textarea>
+        <button class="cb-send" id="sendBtn" onclick="sendMessage()">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+        </button>
+      </div>
+      <div class="cb-hint">Pressione Enter para enviar · Shift+Enter para nova linha</div>
+    </div>
+  </div>
+</div>
+
+<script>
+// =====================================================================
+// IMPORTANTE: substitua 'SUA_CHAVE_API_AQUI' pela sua chave Anthropic.
+// Obtenha em: https://console.anthropic.com
+// Em produção use sempre um backend/proxy — nunca exponha a chave aqui.
+// =====================================================================
+const API_KEY = 'SUA_CHAVE_API_AQUI';
+
+let msgCount=1,resCount=1,isLoading=false,startTime=Date.now(),history=[];
+
+const SYSTEM=`Você é o MITE Bot, assistente especializado em inovação tecnológica aplicada à educação, integrado ao sistema de mentoria online MITE.
+Perfil: especialista em EdTech, metodologias ativas, gamificação, IA na educação, tecnologias digitais, gestão da inovação escolar e avaliação por competências.
+Responde sempre em português brasileiro, de forma clara, didática e encorajadora. Usa exemplos práticos da realidade brasileira.
+Respostas com 3 a 6 parágrafos curtos ou listas com traço (-). Não usa markdown com asteriscos ou cerquilhas.
+Encerra respostas longas com pergunta de acompanhamento ou sugestão de próximo passo. Tom: amigável, profissional, motivador.`;
+
+function nowTime(){return new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});}
+document.getElementById('initTime').textContent=nowTime();
+
+function autoResize(el){el.style.height='auto';el.style.height=Math.min(el.scrollHeight,110)+'px';}
+function handleKey(e){if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();sendMessage();}}
+
+function addMsg(role,text){
+  const list=document.getElementById('msgList'),isBot=role==='bot';
+  const div=document.createElement('div');
+  div.className='msg '+(isBot?'bot':'user');
+  div.innerHTML=`<div class="msg-av ${isBot?'av-bot':'av-user'}">${isBot?'MB':'EU'}</div><div><div class="msg-bubble">${text.replace(/\n/g,'<br>')}</div><span class="msg-time">${nowTime()}</span></div>`;
+  list.appendChild(div);list.scrollTop=list.scrollHeight;
+}
+
+function showTyping(){
+  const list=document.getElementById('msgList'),div=document.createElement('div');
+  div.className='msg bot';div.id='typingIndicator';
+  div.innerHTML=`<div class="msg-av av-bot">MB</div><div><div class="typing-bubble"><div class="typing-dot"></div><div class="typing-dot"></div><div class="typing-dot"></div></div></div>`;
+  list.appendChild(div);list.scrollTop=list.scrollHeight;
+}
+
+function hideTyping(){const t=document.getElementById('typingIndicator');if(t)t.remove();}
+
+async function sendMessage(){
+  const inp=document.getElementById('userInput'),text=inp.value.trim();
+  if(!text||isLoading)return;
+  inp.value='';inp.style.height='auto';
+  isLoading=true;document.getElementById('sendBtn').disabled=true;
+  addMsg('user',text);msgCount++;document.getElementById('msgCount').textContent=msgCount;
+  history.push({role:'user',content:text});showTyping();
+  try{
+    const res=await fetch('https://api.anthropic.com/v1/messages',{
+      method:'POST',
+      headers:{'Content-Type':'application/json','x-api-key':API_KEY,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},
+      body:JSON.stringify({model:'claude-sonnet-4-20250514',max_tokens:1000,system:SYSTEM,messages:history})
+    });
+    const data=await res.json();hideTyping();
+    const reply=data.content?.[0]?.text||'Não consegui processar. Tente novamente.';
+    history.push({role:'assistant',content:reply});addMsg('bot',reply);
+    resCount++;document.getElementById('resCount').textContent=resCount;
+  }catch(e){hideTyping();addMsg('bot','Erro de conexão. Verifique a chave de API no arquivo.');}
+  isLoading=false;document.getElementById('sendBtn').disabled=false;
+  document.getElementById('userInput').focus();
+}
+
+function sendSuggestion(text){document.getElementById('userInput').value=text;sendMessage();}
+
+setInterval(()=>{
+  const e=Math.floor((Date.now()-startTime)/1000);
+  document.getElementById('onlineTime').textContent=String(Math.floor(e/60)).padStart(2,'0')+':'+String(e%60).padStart(2,'0');
+},1000);
+</script>
+</body>
+</html>
