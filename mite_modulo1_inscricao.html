@@ -1,0 +1,860 @@
+
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=DM+Sans:wght@400;500;600&display=swap');
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  .mite-root {
+    font-family: 'DM Sans', sans-serif;
+    background: #0a0f1e;
+    min-height: 100vh;
+    color: #e8eaf6;
+    padding: 0 0 60px;
+  }
+
+  .hero {
+    background: linear-gradient(135deg, #0a0f1e 0%, #112240 60%, #0d1b3e 100%);
+    border-bottom: 1px solid #1e3a5f;
+    padding: 40px 24px 36px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -60px; left: 50%; transform: translateX(-50%);
+    width: 500px; height: 200px;
+    background: radial-gradient(ellipse, rgba(56,132,255,0.15) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .logo-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: rgba(56,132,255,0.12);
+    border: 1px solid rgba(56,132,255,0.3);
+    border-radius: 40px;
+    padding: 6px 18px 6px 10px;
+    margin-bottom: 28px;
+  }
+
+  .logo-icon {
+    width: 32px; height: 32px;
+    background: #3884ff;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 15px;
+  }
+
+  .logo-text {
+    font-size: 13px; font-weight: 500;
+    color: #82aaff;
+    letter-spacing: 0.08em;
+  }
+
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(28px, 5vw, 42px);
+    font-weight: 700;
+    color: #fff;
+    line-height: 1.2;
+    margin-bottom: 14px;
+    letter-spacing: -0.01em;
+  }
+
+  .hero h1 span { color: #5ba3ff; }
+
+  .hero p {
+    font-size: 15px;
+    color: #8ba3c4;
+    max-width: 520px;
+    margin: 0 auto 28px;
+    line-height: 1.6;
+  }
+
+  .stats-row {
+    display: flex;
+    justify-content: center;
+    gap: 32px;
+    flex-wrap: wrap;
+    margin-top: 8px;
+  }
+
+  .stat-item { text-align: center; }
+  .stat-num { font-size: 22px; font-weight: 600; color: #5ba3ff; }
+  .stat-lbl { font-size: 11px; color: #6080a0; letter-spacing: 0.06em; margin-top: 2px; }
+
+  .main-layout {
+    max-width: 780px;
+    margin: 36px auto 0;
+    padding: 0 20px;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .section-card {
+    background: #0f1a2e;
+    border: 1px solid #1e3255;
+    border-radius: 16px;
+    overflow: hidden;
+  }
+
+  .card-header {
+    padding: 20px 24px 16px;
+    border-bottom: 1px solid #1a2d50;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .card-icon {
+    width: 36px; height: 36px;
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 16px;
+    flex-shrink: 0;
+  }
+
+  .icon-blue { background: rgba(56,132,255,0.15); }
+  .icon-green { background: rgba(34,197,94,0.12); }
+  .icon-amber { background: rgba(251,191,36,0.12); }
+
+  .card-title {
+    font-size: 15px; font-weight: 600; color: #d0e0ff;
+    letter-spacing: 0.01em;
+  }
+
+  .card-sub {
+    font-size: 12px; color: #4d6a8a; margin-top: 2px;
+  }
+
+  .step-badge {
+    margin-left: auto;
+    font-size: 11px; font-weight: 600;
+    background: rgba(56,132,255,0.1);
+    color: #5ba3ff;
+    border: 1px solid rgba(91,163,255,0.2);
+    border-radius: 20px;
+    padding: 3px 12px;
+    letter-spacing: 0.04em;
+  }
+
+  .card-body { padding: 20px 24px; }
+
+  .form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    margin-bottom: 14px;
+  }
+
+  .form-row.full { grid-template-columns: 1fr; }
+
+  .form-group label {
+    display: block;
+    font-size: 12px; font-weight: 500;
+    color: #6080a0;
+    letter-spacing: 0.05em;
+    margin-bottom: 6px;
+    text-transform: uppercase;
+  }
+
+  .form-group input,
+  .form-group select {
+    width: 100%;
+    background: #0a1628;
+    border: 1px solid #1e3255;
+    border-radius: 8px;
+    padding: 10px 14px;
+    font-size: 14px;
+    color: #d0e0ff;
+    font-family: 'DM Sans', sans-serif;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+
+  .form-group input:focus,
+  .form-group select:focus {
+    border-color: #3884ff;
+  }
+
+  .form-group input::placeholder { color: #2d4a6a; }
+
+  .form-group select option {
+    background: #0f1a2e;
+    color: #d0e0ff;
+  }
+
+  .password-wrap {
+    position: relative;
+  }
+
+  .password-wrap input { padding-right: 42px; }
+
+  .toggle-pass {
+    position: absolute; right: 12px; top: 50%; transform: translateY(-50%);
+    background: none; border: none; color: #4d6a8a; cursor: pointer;
+    font-size: 14px; padding: 0; line-height: 1;
+  }
+
+  .strength-bar {
+    display: flex; gap: 4px; margin-top: 6px;
+  }
+
+  .strength-seg {
+    height: 3px; flex: 1; border-radius: 2px;
+    background: #1a2d50;
+    transition: background 0.3s;
+  }
+
+  .seg-weak { background: #e24b4a; }
+  .seg-med  { background: #f59e0b; }
+  .seg-str  { background: #22c55e; }
+
+  .strength-lbl {
+    font-size: 11px; color: #4d6a8a; margin-top: 4px;
+  }
+
+  .security-note {
+    display: flex; align-items: center; gap: 8px;
+    background: rgba(34,197,94,0.07);
+    border: 1px solid rgba(34,197,94,0.15);
+    border-radius: 8px;
+    padding: 10px 14px;
+    margin: 16px 0 0;
+    font-size: 12px; color: #5ba37a;
+  }
+
+  .security-note svg { flex-shrink: 0; }
+
+  .db-status {
+    background: #080f1c;
+    border: 1px solid #162540;
+    border-radius: 10px;
+    padding: 14px 16px;
+    margin-top: 16px;
+  }
+
+  .db-row {
+    display: flex; align-items: center; gap: 8px;
+    font-size: 12px;
+    padding: 5px 0;
+    border-bottom: 1px solid #10203a;
+    color: #4d6a8a;
+  }
+
+  .db-row:last-child { border-bottom: none; }
+
+  .db-dot {
+    width: 7px; height: 7px; border-radius: 50%;
+    background: #22c55e;
+    flex-shrink: 0;
+    animation: pulse 2s infinite;
+  }
+
+  .db-dot.pending { background: #f59e0b; animation: none; }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.4; }
+  }
+
+  .db-key { color: #82aaff; font-weight: 500; font-family: monospace; font-size: 11px; }
+
+  .payment-box {
+    background: #080f1c;
+    border: 1px solid #1a3a6a;
+    border-radius: 12px;
+    padding: 16px 20px;
+  }
+
+  .payment-header {
+    display: flex; align-items: center; justify-content: space-between;
+    margin-bottom: 14px;
+  }
+
+  .payment-title {
+    font-size: 13px; font-weight: 500; color: #82aaff;
+  }
+
+  .payment-secure {
+    display: flex; align-items: center; gap: 5px;
+    font-size: 11px; color: #22c55e;
+  }
+
+  .price-display {
+    display: flex; align-items: baseline; gap: 6px; margin-bottom: 14px;
+  }
+
+  .price-curr { font-size: 14px; color: #4d6a8a; }
+  .price-val  { font-size: 32px; font-weight: 700; color: #fff; }
+  .price-period { font-size: 12px; color: #4d6a8a; }
+
+  .infinitepay-btn {
+    width: 100%;
+    background: #1f6feb;
+    border: none;
+    border-radius: 10px;
+    padding: 14px;
+    font-size: 15px; font-weight: 600;
+    color: #fff;
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+    transition: background 0.2s, transform 0.1s;
+    letter-spacing: 0.01em;
+  }
+
+  .infinitepay-btn:hover { background: #2d7df5; }
+  .infinitepay-btn:active { transform: scale(0.98); }
+
+  .infinitepay-btn.loading { background: #1a4a8a; cursor: not-allowed; }
+
+  .pay-info-row {
+    display: flex; gap: 10px; margin-top: 12px; flex-wrap: wrap;
+  }
+
+  .pay-pill {
+    display: flex; align-items: center; gap: 5px;
+    font-size: 11px; color: #4d6a8a;
+    background: rgba(255,255,255,0.03);
+    border: 1px solid #1e3255;
+    border-radius: 20px;
+    padding: 4px 10px;
+  }
+
+  .submit-btn {
+    width: 100%;
+    background: #3884ff;
+    border: none;
+    border-radius: 12px;
+    padding: 16px;
+    font-size: 16px; font-weight: 600;
+    color: #fff;
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    display: flex; align-items: center; justify-content: center; gap: 10px;
+    transition: background 0.2s, transform 0.1s;
+    margin-top: 8px;
+  }
+
+  .submit-btn:hover { background: #4a96ff; }
+  .submit-btn:active { transform: scale(0.98); }
+  .submit-btn:disabled { background: #1a2d50; color: #3d5a7a; cursor: not-allowed; }
+
+  .admin-link-bar {
+    text-align: center;
+    margin-top: 20px;
+  }
+
+  .admin-link {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-size: 12px; color: #4d6a8a;
+    text-decoration: none;
+    cursor: pointer;
+    transition: color 0.2s;
+  }
+
+  .admin-link:hover { color: #82aaff; }
+
+  .success-modal {
+    display: none;
+    position: fixed; inset: 0;
+    background: rgba(0,0,0,0.7);
+    z-index: 999;
+    align-items: center; justify-content: center;
+    padding: 20px;
+  }
+
+  .success-modal.show { display: flex; }
+
+  .success-box {
+    background: #0f1a2e;
+    border: 1px solid #22c55e;
+    border-radius: 20px;
+    padding: 36px 32px;
+    max-width: 440px;
+    width: 100%;
+    text-align: center;
+    animation: popIn 0.3s ease;
+  }
+
+  @keyframes popIn {
+    from { transform: scale(0.9); opacity: 0; }
+    to   { transform: scale(1);   opacity: 1; }
+  }
+
+  .success-icon {
+    width: 64px; height: 64px;
+    background: rgba(34,197,94,0.12);
+    border: 2px solid rgba(34,197,94,0.3);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 20px;
+    font-size: 28px;
+  }
+
+  .success-box h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px; color: #fff; margin-bottom: 10px;
+  }
+
+  .success-box p {
+    font-size: 14px; color: #8ba3c4; line-height: 1.6; margin-bottom: 8px;
+  }
+
+  .success-id {
+    font-size: 12px;
+    background: #080f1c;
+    border: 1px solid #1e3255;
+    border-radius: 8px;
+    padding: 8px 16px;
+    font-family: monospace;
+    color: #5ba3ff;
+    margin: 12px 0;
+    display: inline-block;
+  }
+
+  .close-success {
+    margin-top: 16px;
+    background: #3884ff;
+    border: none; border-radius: 10px;
+    padding: 12px 28px;
+    font-size: 14px; font-weight: 600;
+    color: #fff; cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+  }
+
+  .error-msg {
+    font-size: 12px; color: #e24b4a;
+    margin-top: 4px;
+    display: none;
+  }
+
+  .error-msg.show { display: block; }
+
+  .field-error input,
+  .field-error select {
+    border-color: #e24b4a !important;
+  }
+
+  .module-pills {
+    display: flex; gap: 8px; flex-wrap: wrap; margin-top: 4px;
+  }
+
+  .module-pill {
+    font-size: 11px;
+    background: rgba(56,132,255,0.08);
+    border: 1px solid rgba(56,132,255,0.2);
+    color: #5ba3ff;
+    border-radius: 20px;
+    padding: 3px 12px;
+  }
+
+  @media (max-width: 540px) {
+    .form-row { grid-template-columns: 1fr; }
+    .stats-row { gap: 20px; }
+    .hero h1 { font-size: 26px; }
+  }
+</style>
+
+<div class="mite-root">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="logo-badge">
+      <div class="logo-icon">🎓</div>
+      <span class="logo-text">PROJETO MITE</span>
+    </div>
+    <h1>Mentoria em <span>Inovação</span><br>Tecnológica em Educação</h1>
+    <p>Sistema de mentoria online automatizado com gamificação, conteúdos sob demanda e suporte via chatbot inteligente 24h.</p>
+    <div class="stats-row">
+      <div class="stat-item">
+        <div class="stat-num">120</div>
+        <div class="stat-lbl">dias de acesso</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">5</div>
+        <div class="stat-lbl">módulos temáticos</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">24h</div>
+        <div class="stat-lbl">chatbot ativo</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">100%</div>
+        <div class="stat-lbl">digital</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="main-layout">
+
+    <!-- FORMULÁRIO DE INSCRIÇÃO -->
+    <div class="section-card" id="formSection">
+      <div class="card-header">
+        <div class="card-icon icon-blue">📋</div>
+        <div>
+          <div class="card-title">Ficha de Inscrição</div>
+          <div class="card-sub">Módulo 1 — Cadastro do Aluno</div>
+        </div>
+        <div class="step-badge">PASSO 1 / 3</div>
+      </div>
+      <div class="card-body">
+
+        <!-- Linha 1: nome e sobrenome -->
+        <div class="form-row">
+          <div class="form-group" id="fg-nome">
+            <label>Nome</label>
+            <input type="text" id="nome" placeholder="Seu primeiro nome">
+            <div class="error-msg" id="err-nome">Campo obrigatório</div>
+          </div>
+          <div class="form-group" id="fg-sobrenome">
+            <label>Sobrenome</label>
+            <input type="text" id="sobrenome" placeholder="Sobrenome completo">
+            <div class="error-msg" id="err-sobrenome">Campo obrigatório</div>
+          </div>
+        </div>
+
+        <!-- Linha 2: email e CPF -->
+        <div class="form-row">
+          <div class="form-group" id="fg-email">
+            <label>E-mail</label>
+            <input type="email" id="email" placeholder="email@exemplo.com">
+            <div class="error-msg" id="err-email">E-mail inválido</div>
+          </div>
+          <div class="form-group" id="fg-cpf">
+            <label>CPF</label>
+            <input type="text" id="cpf" placeholder="000.000.000-00" maxlength="14">
+            <div class="error-msg" id="err-cpf">CPF inválido</div>
+          </div>
+        </div>
+
+        <!-- Linha 3: telefone e profissão -->
+        <div class="form-row">
+          <div class="form-group" id="fg-tel">
+            <label>Telefone / WhatsApp</label>
+            <input type="text" id="tel" placeholder="(00) 00000-0000" maxlength="15">
+            <div class="error-msg" id="err-tel">Telefone inválido</div>
+          </div>
+          <div class="form-group" id="fg-prof">
+            <label>Área de Atuação</label>
+            <select id="prof">
+              <option value="">Selecione...</option>
+              <option value="docente">Docente / Professor(a)</option>
+              <option value="gestor">Gestor(a) Escolar</option>
+              <option value="coordenador">Coordenador(a) Pedagógico(a)</option>
+              <option value="tecnico">Técnico(a) em Educação</option>
+              <option value="estudante">Estudante de Licenciatura</option>
+              <option value="outros">Outros</option>
+            </select>
+            <div class="error-msg" id="err-prof">Selecione uma opção</div>
+          </div>
+        </div>
+
+        <!-- Senha de acesso -->
+        <div class="form-row">
+          <div class="form-group" id="fg-senha">
+            <label>Senha de Acesso</label>
+            <div class="password-wrap">
+              <input type="password" id="senha" placeholder="Mínimo 8 caracteres">
+              <button class="toggle-pass" onclick="togglePass('senha', this)">👁</button>
+            </div>
+            <div class="strength-bar">
+              <div class="strength-seg" id="s1"></div>
+              <div class="strength-seg" id="s2"></div>
+              <div class="strength-seg" id="s3"></div>
+              <div class="strength-seg" id="s4"></div>
+            </div>
+            <div class="strength-lbl" id="slbl">Força da senha</div>
+            <div class="error-msg" id="err-senha">Mínimo 8 caracteres</div>
+          </div>
+          <div class="form-group" id="fg-confirm">
+            <label>Confirmar Senha</label>
+            <div class="password-wrap">
+              <input type="password" id="confirm" placeholder="Repita a senha">
+              <button class="toggle-pass" onclick="togglePass('confirm', this)">👁</button>
+            </div>
+            <div class="error-msg" id="err-confirm">Senhas não conferem</div>
+          </div>
+        </div>
+
+        <!-- Nota de segurança -->
+        <div class="security-note">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+          </svg>
+          Dados protegidos com autenticação segura. Acesso ao ambiente de aprendizagem exclusivo por senha cadastrada.
+        </div>
+
+        <!-- Status banco de dados -->
+        <div class="db-status">
+          <div style="font-size:11px; color:#4d6a8a; margin-bottom:8px; letter-spacing:0.05em;">BANCO DE DADOS — alunos-mite</div>
+          <div class="db-row">
+            <div class="db-dot"></div>
+            <span>Conexão com banco de dados:</span>
+            <span class="db-key" style="margin-left:auto">ATIVA</span>
+          </div>
+          <div class="db-row">
+            <div class="db-dot pending" id="dbReg"></div>
+            <span>Registro do aluno:</span>
+            <span class="db-key" style="margin-left:auto" id="dbRegStatus">Aguardando formulário</span>
+          </div>
+          <div class="db-row">
+            <div class="db-dot pending" id="dbPay"></div>
+            <span>Status de pagamento:</span>
+            <span class="db-key" style="margin-left:auto" id="dbPayStatus">Pendente checkout</span>
+          </div>
+          <div class="db-row">
+            <div class="db-dot pending" id="dbAcc"></div>
+            <span>Liberação de acesso:</span>
+            <span class="db-key" style="margin-left:auto" id="dbAccStatus">Aguardando pagamento</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- PAGAMENTO -->
+    <div class="section-card">
+      <div class="card-header">
+        <div class="card-icon icon-green">💳</div>
+        <div>
+          <div class="card-title">Pagamento — InfinitePay</div>
+          <div class="card-sub">Checkout seguro e automático</div>
+        </div>
+        <div class="step-badge">PASSO 2 / 3</div>
+      </div>
+      <div class="card-body">
+        <div class="payment-box">
+          <div class="payment-header">
+            <div class="payment-title">Mentoria MITE — Acesso Completo</div>
+            <div class="payment-secure">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+                <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+              </svg>
+              Seguro SSL
+            </div>
+          </div>
+          <div class="price-display">
+            <span class="price-curr">R$</span>
+            <span class="price-val">797</span>
+            <span class="price-period">,00 · pagamento único</span>
+          </div>
+          <div class="module-pills" style="margin-bottom:16px;">
+            <div class="module-pill">5 Módulos</div>
+            <div class="module-pill">Certificado Digital</div>
+            <div class="module-pill">Chatbot 24h</div>
+            <div class="module-pill">120 dias</div>
+          </div>
+          <button class="infinitepay-btn" id="payBtn" onclick="goToCheckout()">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="1" y="4" width="22" height="16" rx="2" ry="2"/>
+              <line x1="1" y1="10" x2="23" y2="10"/>
+            </svg>
+            Ir para Checkout InfinitePay
+          </button>
+          <div class="pay-info-row">
+            <div class="pay-pill">
+              <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="20 6 9 17 4 12"/>
+              </svg>
+              Pix
+            </div>
+            <div class="pay-pill">
+              <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="20 6 9 17 4 12"/>
+              </svg>
+              Cartão de crédito
+            </div>
+            <div class="pay-pill">
+              <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="20 6 9 17 4 12"/>
+              </svg>
+              Boleto bancário
+            </div>
+            <div class="pay-pill">
+              <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="20 6 9 17 4 12"/>
+              </svg>
+              Liberação automática
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- BOTÃO FINAL + ACESSO ADMIN -->
+    <div class="section-card">
+      <div class="card-header">
+        <div class="card-icon icon-amber">✅</div>
+        <div>
+          <div class="card-title">Confirmar Inscrição</div>
+          <div class="card-sub">Salvar dados e ir para pagamento</div>
+        </div>
+        <div class="step-badge">PASSO 3 / 3</div>
+      </div>
+      <div class="card-body">
+        <p style="font-size:13px; color:#4d6a8a; margin-bottom:16px; line-height:1.6;">
+          Ao confirmar, seus dados serão registrados no banco <span style="color:#82aaff; font-family:monospace;">alunos-mite</span> e você será redirecionado automaticamente para o checkout InfinitePay. Após a confirmação do pagamento, o acesso ao ambiente de aprendizagem será liberado.
+        </p>
+        <button class="submit-btn" id="submitBtn" onclick="submitForm()">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 15.1a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 4.28h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 11a16 16 0 0 0 6 6l.92-.92a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 21.47 19z"/>
+          </svg>
+          Confirmar Inscrição e Ir ao Pagamento
+        </button>
+
+        <div class="admin-link-bar">
+          <span class="admin-link" onclick="adminAccess()">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+              <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+            </svg>
+            Área do Administrador (admin.html)
+          </span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- MODAL DE SUCESSO -->
+<div class="success-modal" id="successModal">
+  <div class="success-box">
+    <div class="success-icon">✓</div>
+    <h2>Inscrição Registrada!</h2>
+    <p>Seus dados foram salvos no banco <strong>alunos-mite</strong>.</p>
+    <div class="success-id" id="successId">ID: MITE-000000</div>
+    <p>Você será redirecionado para o checkout InfinitePay para concluir o pagamento e liberar seu acesso.</p>
+    <button class="close-success" onclick="closeModal()">Continuar para Pagamento →</button>
+  </div>
+</div>
+
+<script>
+  function togglePass(id, btn) {
+    const inp = document.getElementById(id);
+    if (inp.type === 'password') {
+      inp.type = 'text'; btn.textContent = '🙈';
+    } else {
+      inp.type = 'password'; btn.textContent = '👁';
+    }
+  }
+
+  document.getElementById('cpf').addEventListener('input', function() {
+    let v = this.value.replace(/\D/g,'');
+    if (v.length > 9) v = v.replace(/(\d{3})(\d{3})(\d{3})(\d{0,2})/,'$1.$2.$3-$4');
+    else if (v.length > 6) v = v.replace(/(\d{3})(\d{3})(\d{0,3})/,'$1.$2.$3');
+    else if (v.length > 3) v = v.replace(/(\d{3})(\d{0,3})/,'$1.$2');
+    this.value = v;
+  });
+
+  document.getElementById('tel').addEventListener('input', function() {
+    let v = this.value.replace(/\D/g,'');
+    if (v.length > 10) v = v.replace(/(\d{2})(\d{5})(\d{0,4})/,'($1) $2-$3');
+    else if (v.length > 6) v = v.replace(/(\d{2})(\d{4})(\d{0,4})/,'($1) $2-$3');
+    else if (v.length > 2) v = v.replace(/(\d{2})(\d{0,4})/,'($1) $2');
+    this.value = v;
+  });
+
+  document.getElementById('senha').addEventListener('input', function() {
+    const v = this.value;
+    const segs = [document.getElementById('s1'), document.getElementById('s2'), document.getElementById('s3'), document.getElementById('s4')];
+    const lbl = document.getElementById('slbl');
+    segs.forEach(s => { s.className = 'strength-seg'; });
+
+    let score = 0;
+    if (v.length >= 8) score++;
+    if (/[A-Z]/.test(v)) score++;
+    if (/[0-9]/.test(v)) score++;
+    if (/[^A-Za-z0-9]/.test(v)) score++;
+
+    const labels = ['', 'Fraca', 'Média', 'Forte', 'Muito forte'];
+    const cls = ['', 'seg-weak', 'seg-med', 'seg-str', 'seg-str'];
+    lbl.textContent = labels[score] || 'Muito fraca';
+
+    for (let i = 0; i < score; i++) segs[i].classList.add(cls[score]);
+  });
+
+  function validateField(id, errId, check) {
+    const fg = document.getElementById('fg-' + id) || document.getElementById(id)?.closest('.form-group');
+    const err = document.getElementById(errId);
+    const val = document.getElementById(id)?.value?.trim();
+    if (!check(val)) {
+      if (fg) fg.classList.add('field-error');
+      if (err) err.classList.add('show');
+      return false;
+    }
+    if (fg) fg.classList.remove('field-error');
+    if (err) err.classList.remove('show');
+    return true;
+  }
+
+  function submitForm() {
+    let valid = true;
+
+    valid &= validateField('nome', 'err-nome', v => v && v.length >= 2);
+    valid &= validateField('sobrenome', 'err-sobrenome', v => v && v.length >= 2);
+    valid &= validateField('email', 'err-email', v => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v));
+    valid &= validateField('cpf', 'err-cpf', v => v && v.replace(/\D/g,'').length === 11);
+    valid &= validateField('tel', 'err-tel', v => v && v.replace(/\D/g,'').length >= 10);
+    valid &= validateField('prof', 'err-prof', v => v && v !== '');
+    valid &= validateField('senha', 'err-senha', v => v && v.length >= 8);
+
+    const senha = document.getElementById('senha').value;
+    const confirm = document.getElementById('confirm').value;
+    const fgC = document.getElementById('fg-confirm');
+    const errC = document.getElementById('err-confirm');
+    if (senha !== confirm || !confirm) {
+      if(fgC) fgC.classList.add('field-error');
+      if(errC) errC.classList.add('show');
+      valid = false;
+    } else {
+      if(fgC) fgC.classList.remove('field-error');
+      if(errC) errC.classList.remove('show');
+    }
+
+    if (!valid) return;
+
+    const btn = document.getElementById('submitBtn');
+    btn.disabled = true;
+    btn.textContent = 'Registrando...';
+
+    document.getElementById('dbReg').className = 'db-dot';
+    document.getElementById('dbRegStatus').textContent = 'Salvando...';
+
+    setTimeout(() => {
+      const id = 'MITE-' + String(Math.floor(Math.random() * 900000) + 100000);
+      document.getElementById('successId').textContent = 'ID: ' + id;
+      document.getElementById('dbRegStatus').textContent = id;
+      document.getElementById('dbPay').className = 'db-dot';
+      document.getElementById('dbPayStatus').textContent = 'Aguardando checkout';
+      document.getElementById('successModal').classList.add('show');
+    }, 1400);
+  }
+
+  function closeModal() {
+    document.getElementById('successModal').classList.remove('show');
+    goToCheckout();
+  }
+
+  function goToCheckout() {
+    window.open('https://infinitepay.io/checkout', '_blank');
+  }
+
+  function adminAccess() {
+    const pwd = prompt('🔐 Área restrita. Digite a senha de administrador:');
+    if (!pwd) return;
+    if (pwd === 'miteadmin2025') {
+      alert('✅ Acesso autorizado! Redirecionando para admin.html...');
+    } else {
+      alert('❌ Senha incorreta. Acesso negado.');
+    }
+  }
+</script>
