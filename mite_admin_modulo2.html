@@ -1,8 +1,13 @@
-
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MITE Admin — Painel de Administração</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=DM+Sans:wght@400;500;600&display=swap');
 *{box-sizing:border-box;margin:0;padding:0;}
-.adm{font-family:'DM Sans',sans-serif;background:#07111f;min-height:100vh;color:#c8d8ee;}
+body{font-family:'DM Sans',sans-serif;background:#07111f;min-height:100vh;color:#c8d8ee;}
 
 /* LOGIN */
 .login-wrap{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;background:#07111f;}
@@ -20,32 +25,33 @@
 .login-err.show{display:block;}
 .login-btn{width:100%;background:#1f6feb;border:none;border-radius:10px;padding:13px;font-size:15px;font-weight:600;color:#fff;cursor:pointer;font-family:'DM Sans',sans-serif;margin-top:8px;transition:background 0.2s;}
 .login-btn:hover{background:#2d7df5;}
-.login-hint{text-align:center;margin-top:14px;font-size:11px;color:#2a3f5a;}
+.login-hint{text-align:center;margin-top:12px;font-size:11px;color:#2a3f5a;}
 
 /* PAINEL */
 .panel{display:none;}
-.topbar{background:#0d1b2e;border-bottom:1px solid #1e3255;padding:14px 24px;display:flex;align-items:center;gap:16px;}
-.topbar-logo{display:flex;align-items:center;gap:10px;}
-.topbar-icon{width:30px;height:30px;background:#1a3a6a;border-radius:8px;display:flex;align-items:center;justify-content:center;}
-.topbar-title{font-size:14px;font-weight:600;color:#d0e0ff;}
-.topbar-sub{font-size:11px;color:#4d6a8a;}
-.topbar-right{margin-left:auto;display:flex;align-items:center;gap:12px;}
+.topbar{background:#0d1b2e;border-bottom:1px solid #1e3255;padding:13px 24px;display:flex;align-items:center;gap:14px;flex-wrap:wrap;}
+.tb-logo{display:flex;align-items:center;gap:9px;}
+.tb-icon{width:30px;height:30px;background:#1a3a6a;border-radius:8px;display:flex;align-items:center;justify-content:center;}
+.tb-title{font-size:14px;font-weight:600;color:#d0e0ff;}
+.tb-sub{font-size:11px;color:#4d6a8a;margin-top:1px;}
+.tb-right{margin-left:auto;display:flex;align-items:center;gap:10px;}
+.fb-status{font-size:11px;display:flex;align-items:center;gap:5px;background:rgba(34,197,94,0.08);border:1px solid rgba(34,197,94,0.2);border-radius:20px;padding:4px 12px;color:#22c55e;}
+.fb-dot{width:6px;height:6px;border-radius:50%;background:#22c55e;animation:pulse 2s infinite;}
+.fb-dot.off{background:#e24b4a;animation:none;}
+@keyframes pulse{0%,100%{opacity:1;}50%{opacity:0.35;}}
 .admin-badge{font-size:11px;background:rgba(56,132,255,0.12);border:1px solid rgba(56,132,255,0.25);border-radius:20px;padding:4px 12px;color:#5ba3ff;}
 .logout-btn{background:none;border:1px solid #1e3255;border-radius:8px;padding:6px 14px;font-size:12px;color:#4d6a8a;cursor:pointer;font-family:'DM Sans',sans-serif;transition:all 0.2s;}
 .logout-btn:hover{border-color:#e24b4a;color:#e24b4a;}
 
-.panel-body{max-width:1000px;margin:0 auto;padding:28px 20px 60px;}
+.panel-body{max-width:980px;margin:0 auto;padding:28px 20px 60px;}
 
 /* MÉTRICAS */
 .metrics-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:28px;}
 .metric{background:#0d1b2e;border:1px solid #1a2d50;border-radius:12px;padding:16px;}
 .metric-lbl{font-size:11px;color:#4d6a8a;letter-spacing:0.05em;margin-bottom:8px;}
 .metric-val{font-size:26px;font-weight:600;color:#fff;}
-.metric-sub{font-size:11px;margin-top:4px;}
-.m-blue{color:#5ba3ff;}
-.m-green{color:#22c55e;}
-.m-amber{color:#f59e0b;}
-.m-red{color:#e24b4a;}
+.m-blue{color:#5ba3ff;} .m-green{color:#22c55e;} .m-amber{color:#f59e0b;} .m-red{color:#e24b4a;}
+.metric-sub{font-size:10px;margin-top:3px;}
 
 /* TOOLBAR */
 .toolbar{display:flex;align-items:center;gap:10px;margin-bottom:16px;flex-wrap:wrap;}
@@ -53,52 +59,52 @@
 .search-wrap input{width:100%;background:#0d1b2e;border:1px solid #1e3255;border-radius:8px;padding:9px 14px 9px 36px;font-size:13px;color:#c8d8ee;font-family:'DM Sans',sans-serif;outline:none;}
 .search-wrap input:focus{border-color:#3884ff;}
 .search-wrap input::placeholder{color:#2a3f5a;}
-.search-icon{position:absolute;left:11px;top:50%;transform:translateY(-50%);color:#2a3f5a;}
+.s-ico{position:absolute;left:11px;top:50%;transform:translateY(-50%);color:#2a3f5a;}
 .filter-sel{background:#0d1b2e;border:1px solid #1e3255;border-radius:8px;padding:9px 12px;font-size:13px;color:#c8d8ee;font-family:'DM Sans',sans-serif;outline:none;}
-.new-btn{background:#1f6feb;border:none;border-radius:8px;padding:9px 18px;font-size:13px;font-weight:600;color:#fff;cursor:pointer;font-family:'DM Sans',sans-serif;white-space:nowrap;display:flex;align-items:center;gap:6px;transition:background 0.2s;}
+.new-btn{background:#1f6feb;border:none;border-radius:8px;padding:9px 18px;font-size:13px;font-weight:600;color:#fff;cursor:pointer;font-family:'DM Sans',sans-serif;display:flex;align-items:center;gap:6px;transition:background 0.2s;white-space:nowrap;}
 .new-btn:hover{background:#2d7df5;}
 
 /* TABELA */
 .table-wrap{background:#0d1b2e;border:1px solid #1a2d50;border-radius:14px;overflow:hidden;}
+.loading-row{padding:40px;text-align:center;color:#2a3f5a;font-size:13px;}
 .tbl{width:100%;border-collapse:collapse;table-layout:fixed;}
 .tbl th{padding:11px 14px;font-size:11px;font-weight:500;color:#4d6a8a;letter-spacing:0.05em;text-align:left;border-bottom:1px solid #1a2d50;background:#080f1c;}
 .tbl td{padding:12px 14px;font-size:13px;color:#c8d8ee;border-bottom:1px solid #111e33;vertical-align:middle;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
 .tbl tr:last-child td{border-bottom:none;}
 .tbl tr:hover td{background:#0f1e35;}
-.avatar{width:30px;height:30px;border-radius:50%;background:#1a3a6a;display:inline-flex;align-items:center;justify-content:center;font-size:11px;font-weight:600;color:#82aaff;flex-shrink:0;vertical-align:middle;margin-right:8px;}
+.avatar{width:30px;height:30px;border-radius:50%;background:#1a3a6a;display:inline-flex;align-items:center;justify-content:center;font-size:11px;font-weight:600;color:#82aaff;vertical-align:middle;margin-right:8px;flex-shrink:0;}
 .status-pill{display:inline-block;font-size:10px;font-weight:600;border-radius:20px;padding:3px 10px;letter-spacing:0.03em;}
 .s-ativo{background:rgba(34,197,94,0.12);color:#22c55e;border:1px solid rgba(34,197,94,0.2);}
 .s-pend{background:rgba(245,158,11,0.12);color:#f59e0b;border:1px solid rgba(245,158,11,0.2);}
 .s-inativo{background:rgba(226,75,74,0.12);color:#e24b4a;border:1px solid rgba(226,75,74,0.2);}
 .act-btn{background:none;border:none;padding:5px 8px;border-radius:6px;cursor:pointer;font-size:12px;transition:background 0.15s;}
-.act-edit{color:#5ba3ff;}
-.act-edit:hover{background:rgba(56,132,255,0.12);}
-.act-del{color:#e24b4a;}
-.act-del:hover{background:rgba(226,75,74,0.1);}
-.empty-row td{text-align:center;color:#2a3f5a;padding:32px;}
+.act-edit{color:#5ba3ff;} .act-edit:hover{background:rgba(56,132,255,0.12);}
+.act-del{color:#e24b4a;} .act-del:hover{background:rgba(226,75,74,0.1);}
+.count-lbl{font-size:12px;color:#2a3f5a;margin-top:10px;text-align:right;}
 
-/* MODAL */
-.modal-bg{display:none;min-height:500px;background:rgba(0,0,0,0.6);align-items:center;justify-content:center;padding:20px;}
+/* MODAL NOVO/EDITAR */
+.modal-bg{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.7);z-index:100;align-items:center;justify-content:center;padding:20px;}
 .modal-bg.show{display:flex;}
-.modal{background:#0d1b2e;border:1px solid #1e3255;border-radius:18px;padding:28px 28px 24px;width:100%;max-width:480px;}
+.modal{background:#0d1b2e;border:1px solid #1e3255;border-radius:18px;padding:28px;width:100%;max-width:500px;max-height:90vh;overflow-y:auto;}
 .modal-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:22px;}
 .modal-title{font-size:16px;font-weight:600;color:#d0e0ff;}
-.modal-close{background:none;border:none;color:#4d6a8a;font-size:20px;cursor:pointer;padding:0;line-height:1;}
+.modal-close{background:none;border:none;color:#4d6a8a;font-size:22px;cursor:pointer;padding:0;line-height:1;}
 .modal-close:hover{color:#e24b4a;}
 .mf-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px;}
 .mf-row.full{grid-template-columns:1fr;}
 .mf-group label{display:block;font-size:11px;color:#4d6a8a;letter-spacing:0.05em;margin-bottom:5px;text-transform:uppercase;}
-.mf-group input,.mf-group select{width:100%;background:#060e1a;border:1px solid #1e3255;border-radius:7px;padding:9px 12px;font-size:13px;color:#c8d8ee;font-family:'DM Sans',sans-serif;outline:none;}
+.mf-group input,.mf-group select{width:100%;background:#060e1a;border:1px solid #1e3255;border-radius:7px;padding:9px 12px;font-size:13px;color:#c8d8ee;font-family:'DM Sans',sans-serif;outline:none;transition:border-color 0.2s;}
 .mf-group input:focus,.mf-group select:focus{border-color:#3884ff;}
 .mf-group select option{background:#0d1b2e;}
 .modal-actions{display:flex;gap:10px;margin-top:18px;}
-.ma-save{flex:1;background:#1f6feb;border:none;border-radius:9px;padding:12px;font-size:14px;font-weight:600;color:#fff;cursor:pointer;font-family:'DM Sans',sans-serif;transition:background 0.2s;}
+.ma-save{flex:1;background:#1f6feb;border:none;border-radius:9px;padding:12px;font-size:14px;font-weight:600;color:#fff;cursor:pointer;font-family:'DM Sans',sans-serif;transition:background 0.2s;display:flex;align-items:center;justify-content:center;gap:8px;}
 .ma-save:hover{background:#2d7df5;}
+.ma-save:disabled{opacity:0.5;cursor:not-allowed;}
 .ma-cancel{background:none;border:1px solid #1e3255;border-radius:9px;padding:12px 20px;font-size:14px;color:#4d6a8a;cursor:pointer;font-family:'DM Sans',sans-serif;transition:all 0.2s;}
 .ma-cancel:hover{border-color:#3884ff;color:#5ba3ff;}
 
-/* CONFIRM DEL */
-.del-bg{display:none;min-height:400px;background:rgba(0,0,0,0.6);align-items:center;justify-content:center;padding:20px;}
+/* CONFIRMAR EXCLUSÃO */
+.del-bg{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.7);z-index:100;align-items:center;justify-content:center;padding:20px;}
 .del-bg.show{display:flex;}
 .del-box{background:#0d1b2e;border:1px solid rgba(226,75,74,0.3);border-radius:16px;padding:28px;max-width:360px;width:100%;text-align:center;}
 .del-icon{width:52px;height:52px;background:rgba(226,75,74,0.1);border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 16px;}
@@ -111,14 +117,14 @@
 .del-cancel{flex:1;background:none;border:1px solid #1e3255;border-radius:9px;padding:11px;font-size:14px;color:#4d6a8a;cursor:pointer;font-family:'DM Sans',sans-serif;}
 
 /* TOAST */
-.toast{position:absolute;bottom:24px;right:24px;background:#0d3a1a;border:1px solid #22c55e;border-radius:10px;padding:12px 18px;font-size:13px;color:#22c55e;display:none;z-index:99;}
+.toast{position:fixed;bottom:24px;right:24px;background:#0d3a1a;border:1px solid #22c55e;border-radius:10px;padding:12px 18px;font-size:13px;color:#22c55e;display:none;z-index:200;max-width:320px;}
 .toast.show{display:block;}
 .toast.err-toast{background:#3a0d0d;border-color:#e24b4a;color:#e24b4a;}
 
-@media(max-width:600px){.metrics-grid{grid-template-columns:repeat(2,1fr);}.tbl th:nth-child(3),.tbl td:nth-child(3),.tbl th:nth-child(4),.tbl td:nth-child(4){display:none;}.mf-row{grid-template-columns:1fr;}}
+@media(max-width:640px){.metrics-grid{grid-template-columns:repeat(2,1fr);}.tbl th:nth-child(3),.tbl td:nth-child(3),.tbl th:nth-child(4),.tbl td:nth-child(4){display:none;}.mf-row{grid-template-columns:1fr;}}
 </style>
-
-<div class="adm" id="app">
+</head>
+<body>
 
 <!-- LOGIN -->
 <div class="login-wrap" id="loginWrap">
@@ -132,31 +138,34 @@
     </div>
     <div class="login-field">
       <label>Usuário</label>
-      <input type="text" id="loginUser" placeholder="admin" value="admin">
+      <input type="text" id="loginUser" placeholder="admin">
     </div>
     <div class="login-field">
       <label>Senha</label>
-      <input type="password" id="loginPass" placeholder="••••••••" onkeydown="if(event.key==='Enter')doLogin()">
+      <input type="password" id="loginPass" placeholder="••••••••"
+        onkeydown="if(event.key==='Enter')doLogin()">
       <div class="login-err" id="loginErr">Usuário ou senha incorretos.</div>
     </div>
     <button class="login-btn" onclick="doLogin()">Entrar no Painel</button>
-    <div class="login-hint">Senha de demonstração: miteadmin2025</div>
+    <div class="login-hint">Acesso exclusivo para administradores</div>
   </div>
 </div>
 
-<!-- PAINEL ADMIN -->
+<!-- PAINEL -->
 <div class="panel" id="adminPanel">
+
   <div class="topbar">
-    <div class="topbar-logo">
-      <div class="topbar-icon">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#5ba3ff" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+    <div class="tb-logo">
+      <div class="tb-icon">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#5ba3ff" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
       </div>
-      <div>
-        <div class="topbar-title">MITE Admin</div>
-        <div class="topbar-sub">Painel de Administração</div>
-      </div>
+      <div><div class="tb-title">MITE Admin</div><div class="tb-sub">Painel de Administração</div></div>
     </div>
-    <div class="topbar-right">
+    <div class="tb-right">
+      <div class="fb-status">
+        <div class="fb-dot" id="fbDot"></div>
+        <span id="fbStatus">Firebase</span>
+      </div>
       <div class="admin-badge">Administrador</div>
       <button class="logout-btn" onclick="doLogout()">Sair</button>
     </div>
@@ -168,22 +177,22 @@
     <div class="metrics-grid">
       <div class="metric">
         <div class="metric-lbl">Total de alunos</div>
-        <div class="metric-val m-blue" id="mTotal">0</div>
+        <div class="metric-val m-blue" id="mTotal">—</div>
         <div class="metric-sub" style="color:#4d6a8a;">inscritos</div>
       </div>
       <div class="metric">
         <div class="metric-lbl">Acesso ativo</div>
-        <div class="metric-val m-green" id="mAtivo">0</div>
+        <div class="metric-val m-green" id="mAtivo">—</div>
         <div class="metric-sub m-green">pagamento confirmado</div>
       </div>
       <div class="metric">
         <div class="metric-lbl">Aguardando pagto</div>
-        <div class="metric-val m-amber" id="mPend">0</div>
+        <div class="metric-val m-amber" id="mPend">—</div>
         <div class="metric-sub m-amber">pendentes</div>
       </div>
       <div class="metric">
         <div class="metric-lbl">Receita total</div>
-        <div class="metric-val m-green" id="mRec">R$ 0</div>
+        <div class="metric-val m-green" id="mRec">—</div>
         <div class="metric-sub" style="color:#4d6a8a;">× R$ 797,00</div>
       </div>
     </div>
@@ -191,7 +200,7 @@
     <!-- TOOLBAR -->
     <div class="toolbar">
       <div class="search-wrap">
-        <svg class="search-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <svg class="s-ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
         <input type="text" id="searchInput" placeholder="Buscar por nome, e-mail ou ID..." oninput="renderTable()">
       </div>
       <select class="filter-sel" id="filterStatus" onchange="renderTable()">
@@ -208,14 +217,18 @@
 
     <!-- TABELA -->
     <div class="table-wrap">
-      <table class="tbl">
+      <div class="loading-row" id="loadingRow">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#3884ff" stroke-width="2" style="animation:spin 1s linear infinite;display:inline-block;margin-bottom:8px;"><path d="M21 12a9 9 0 1 1-6.219-8.56"/></svg>
+        <br>Carregando dados do Firebase...
+      </div>
+      <table class="tbl" id="alunosTable" style="display:none;">
         <thead>
           <tr>
-            <th style="width:38px;">#</th>
-            <th style="width:200px;">Nome</th>
-            <th style="width:180px;">E-mail</th>
-            <th style="width:110px;">Área</th>
-            <th style="width:80px;">Status</th>
+            <th style="width:36px;">#</th>
+            <th style="width:190px;">Nome</th>
+            <th style="width:175px;">E-mail</th>
+            <th style="width:105px;">Área</th>
+            <th style="width:78px;">Status</th>
             <th style="width:90px;">Inscrito em</th>
             <th style="width:80px;">Ações</th>
           </tr>
@@ -223,8 +236,7 @@
         <tbody id="alunosTbody"></tbody>
       </table>
     </div>
-
-    <div style="font-size:12px;color:#2a3f5a;margin-top:10px;text-align:right;" id="countLbl"></div>
+    <div class="count-lbl" id="countLbl"></div>
 
   </div>
 </div>
@@ -237,30 +249,15 @@
       <button class="modal-close" onclick="closeModal()">×</button>
     </div>
     <div class="mf-row">
-      <div class="mf-group">
-        <label>Nome</label>
-        <input type="text" id="mNome" placeholder="Nome">
-      </div>
-      <div class="mf-group">
-        <label>Sobrenome</label>
-        <input type="text" id="mSobrenome" placeholder="Sobrenome">
-      </div>
+      <div class="mf-group"><label>Nome</label><input type="text" id="mNome" placeholder="Nome"></div>
+      <div class="mf-group"><label>Sobrenome</label><input type="text" id="mSobrenome" placeholder="Sobrenome"></div>
     </div>
     <div class="mf-row">
-      <div class="mf-group">
-        <label>E-mail</label>
-        <input type="email" id="mEmail" placeholder="email@ex.com">
-      </div>
-      <div class="mf-group">
-        <label>CPF</label>
-        <input type="text" id="mCpf" placeholder="000.000.000-00" maxlength="14">
-      </div>
+      <div class="mf-group"><label>E-mail</label><input type="email" id="mEmail" placeholder="email@ex.com"></div>
+      <div class="mf-group"><label>CPF</label><input type="text" id="mCpf" placeholder="000.000.000-00"></div>
     </div>
     <div class="mf-row">
-      <div class="mf-group">
-        <label>Telefone</label>
-        <input type="text" id="mTel" placeholder="(00) 00000-0000">
-      </div>
+      <div class="mf-group"><label>Telefone</label><input type="text" id="mTel" placeholder="(00) 00000-0000"></div>
       <div class="mf-group">
         <label>Área de Atuação</label>
         <select id="mArea">
@@ -283,20 +280,16 @@
           <option value="Inativo">Inativo</option>
         </select>
       </div>
-      <div class="mf-group">
-        <label>Data de Inscrição</label>
-        <input type="date" id="mData">
-      </div>
+      <div class="mf-group"><label>Data de Inscrição</label><input type="date" id="mData"></div>
     </div>
     <div class="mf-row full">
-      <div class="mf-group">
-        <label>Observações</label>
-        <input type="text" id="mObs" placeholder="Opcional...">
-      </div>
+      <div class="mf-group"><label>Observações</label><input type="text" id="mObs" placeholder="Opcional..."></div>
     </div>
     <div class="modal-actions">
       <button class="ma-cancel" onclick="closeModal()">Cancelar</button>
-      <button class="ma-save" onclick="saveAluno()">Salvar Aluno</button>
+      <button class="ma-save" id="saveBtn" onclick="saveAluno()">
+        <span id="saveBtnLabel">Salvar Aluno</span>
+      </button>
     </div>
   </div>
 </div>
@@ -308,7 +301,7 @@
       <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#e24b4a" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>
     </div>
     <h3>Excluir Aluno</h3>
-    <p>Tem certeza que deseja excluir <span class="del-name" id="delName"></span> do banco <span style="color:#82aaff;font-family:monospace;font-size:12px;">alunos-mite</span>? Esta ação não pode ser desfeita.</p>
+    <p>Tem certeza que deseja excluir <span class="del-name" id="delName"></span> do Firebase? Esta ação não pode ser desfeita.</p>
     <div class="del-actions">
       <button class="del-cancel" onclick="closeDel()">Cancelar</button>
       <button class="del-confirm" onclick="confirmDelete()">Excluir</button>
@@ -318,159 +311,252 @@
 
 <div class="toast" id="toast"></div>
 
-</div>
+<!-- Firebase SDK -->
+<script type="module">
+import { initializeApp }    from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+import { getDatabase, ref, onValue, push, set, update, remove, serverTimestamp }
+  from "https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js";
 
-<script>
-const PASS = 'miteadmin2025';
-let alunos = [
-  {id:'MITE-100001',nome:'Ana',sobrenome:'Ferreira',email:'ana.ferreira@escola.com',cpf:'123.456.789-01',tel:'(98) 99123-4567',area:'Docente',status:'Ativo',data:'2025-03-10',obs:''},
-  {id:'MITE-100002',nome:'Carlos',sobrenome:'Mendes',email:'cmendes@prefeitura.gov.br',cpf:'234.567.890-12',tel:'(11) 98234-5678',area:'Gestor',status:'Ativo',data:'2025-03-15',obs:'Diretoria regional'},
-  {id:'MITE-100003',nome:'Beatriz',sobrenome:'Lima',email:'blima@ufma.edu.br',cpf:'345.678.901-23',tel:'(98) 97345-6789',area:'Estudante',status:'Pendente',data:'2025-03-22',obs:'Aguardando pagamento'},
-  {id:'MITE-100004',nome:'Pedro',sobrenome:'Souza',email:'pedro.souza@colegio.com',cpf:'456.789.012-34',tel:'(21) 96456-7890',area:'Coordenador',status:'Ativo',data:'2025-04-01',obs:''},
-  {id:'MITE-100005',nome:'Mariana',sobrenome:'Costa',email:'mcosta@seduc.ma.gov.br',cpf:'567.890.123-45',tel:'(98) 95567-8901',area:'Técnico',status:'Inativo',data:'2025-02-28',obs:'Prazo expirado'},
-];
-let editId = null;
-let delId = null;
+const firebaseConfig = {
+  apiKey: "AIzaSyDqaPh7zqRj-MKPdeV_zui1kQgf3Rq9MjE",
+  authDomain: "mite-mentoria.firebaseapp.com",
+  databaseURL: "https://mite-mentoria-default-rtdb.firebaseio.com",
+  projectId: "mite-mentoria",
+  storageBucket: "mite-mentoria.firebasestorage.app",
+  messagingSenderId: "883505360749",
+  appId: "1:883505360749:web:3982bb6709e79fbc9fb464"
+};
 
-function doLogin(){
+const app = initializeApp(firebaseConfig);
+const db  = getDatabase(app);
+
+// ── Estado global ─────────────────────
+let allAlunos   = {};   // { firebaseKey: alunoObj }
+let editKey     = null;
+let delKey      = null;
+
+// ── Monitorar conexão ─────────────────
+const connRef = ref(db, '.info/connected');
+onValue(connRef, snap => {
+  const on = snap.val();
+  const dot = document.getElementById('fbDot');
+  const lbl = document.getElementById('fbStatus');
+  if (dot && lbl) {
+    dot.className = 'fb-dot' + (on ? '' : ' off');
+    lbl.textContent = on ? 'Firebase online' : 'Firebase offline';
+  }
+});
+
+// ── Ouvir alunos em tempo real ────────
+const alunosRef = ref(db, 'alunos');
+onValue(alunosRef, snap => {
+  allAlunos = snap.exists() ? snap.val() : {};
+  if (document.getElementById('adminPanel').style.display !== 'none') {
+    updateMetrics();
+    renderTable();
+    document.getElementById('loadingRow').style.display = 'none';
+    document.getElementById('alunosTable').style.display = 'table';
+  }
+});
+
+// ── Métricas ──────────────────────────
+window.updateMetrics = function() {
+  const arr    = Object.values(allAlunos);
+  const total  = arr.length;
+  const ativo  = arr.filter(a => a.status === 'Ativo').length;
+  const pend   = arr.filter(a => a.status === 'Pendente').length;
+  document.getElementById('mTotal').textContent = total;
+  document.getElementById('mAtivo').textContent = ativo;
+  document.getElementById('mPend').textContent  = pend;
+  document.getElementById('mRec').textContent   = 'R$ ' + (ativo * 797).toLocaleString('pt-BR');
+};
+
+// ── Render tabela ─────────────────────
+window.renderTable = function() {
+  const q  = (document.getElementById('searchInput').value || '').toLowerCase();
+  const sf = document.getElementById('filterStatus').value;
+
+  const entries = Object.entries(allAlunos).filter(([k, a]) => {
+    const matchQ  = !q || (a.nome+' '+a.sobrenome+' '+a.email+' '+(a.miteId||'')).toLowerCase().includes(q);
+    const matchSt = !sf || a.status === sf;
+    return matchQ && matchSt;
+  });
+
+  const tbody = document.getElementById('alunosTbody');
+  if (!entries.length) {
+    tbody.innerHTML = '<tr><td colspan="7" style="text-align:center;color:#2a3f5a;padding:32px;">Nenhum aluno encontrado.</td></tr>';
+  } else {
+    tbody.innerHTML = entries.map(([k, a], i) => {
+      const initials = ((a.nome||'?')[0] + (a.sobrenome||'?')[0]).toUpperCase();
+      const pill = a.status === 'Ativo'
+        ? '<span class="status-pill s-ativo">Ativo</span>'
+        : a.status === 'Inativo'
+          ? '<span class="status-pill s-inativo">Inativo</span>'
+          : '<span class="status-pill s-pend">Pendente</span>';
+      const data = a.dataInscricao
+        ? new Date(a.dataInscricao).toLocaleDateString('pt-BR')
+        : (a.data || '—');
+      return `
+        <tr>
+          <td style="color:#2a3f5a;font-size:11px;">${i+1}</td>
+          <td><span class="avatar">${initials}</span>${a.nome} ${a.sobrenome}</td>
+          <td style="color:#5ba3ff;">${a.email||'—'}</td>
+          <td style="color:#8ba3c4;">${a.area||'—'}</td>
+          <td>${pill}</td>
+          <td style="color:#4d6a8a;">${data}</td>
+          <td>
+            <button class="act-btn act-edit" onclick="openModal('${k}')" title="Editar">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+            </button>
+            <button class="act-btn act-del" onclick="openDel('${k}')" title="Excluir">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></svg>
+            </button>
+          </td>
+        </tr>`;
+    }).join('');
+  }
+  document.getElementById('countLbl').textContent =
+    `Exibindo ${entries.length} de ${Object.keys(allAlunos).length} alunos`;
+};
+
+// ── Modal Novo/Editar ─────────────────
+window.openModal = function(key) {
+  editKey = key || null;
+  const a = key ? allAlunos[key] : null;
+  document.getElementById('modalTitle').textContent = a ? 'Editar Aluno' : 'Novo Aluno';
+  document.getElementById('mNome').value      = a?.nome      || '';
+  document.getElementById('mSobrenome').value = a?.sobrenome || '';
+  document.getElementById('mEmail').value     = a?.email     || '';
+  document.getElementById('mCpf').value       = a?.cpf       || '';
+  document.getElementById('mTel').value       = a?.tel       || '';
+  document.getElementById('mArea').value      = a?.area      || '';
+  document.getElementById('mStatus').value    = a?.status    || 'Pendente';
+  document.getElementById('mData').value      = a?.data      || new Date().toISOString().split('T')[0];
+  document.getElementById('mObs').value       = a?.obs       || '';
+  document.getElementById('modalBg').classList.add('show');
+};
+
+window.closeModal = function() {
+  document.getElementById('modalBg').classList.remove('show');
+  editKey = null;
+};
+
+window.saveAluno = async function() {
+  const nome = document.getElementById('mNome').value.trim();
+  const sob  = document.getElementById('mSobrenome').value.trim();
+  const email= document.getElementById('mEmail').value.trim();
+  if (!nome || !sob || !email) { showToast('Preencha nome, sobrenome e e-mail.', true); return; }
+
+  const btn = document.getElementById('saveBtn');
+  const lbl = document.getElementById('saveBtnLabel');
+  btn.disabled = true;
+  lbl.textContent = 'Salvando...';
+
+  const data = {
+    nome, sobrenome: sob, email,
+    cpf:    document.getElementById('mCpf').value,
+    tel:    document.getElementById('mTel').value,
+    area:   document.getElementById('mArea').value,
+    status: document.getElementById('mStatus').value,
+    data:   document.getElementById('mData').value,
+    obs:    document.getElementById('mObs').value,
+    atualizadoEm: serverTimestamp()
+  };
+
+  try {
+    if (editKey) {
+      await update(ref(db, 'alunos/' + editKey), data);
+      showToast('Aluno atualizado com sucesso!');
+    } else {
+      const miteId = 'MITE-' + Date.now().toString().slice(-6);
+      const newRef = push(ref(db, 'alunos'));
+      await set(newRef, { ...data, miteId, criadoEm: serverTimestamp() });
+      showToast('Aluno ' + miteId + ' cadastrado!');
+    }
+    closeModal();
+  } catch (e) {
+    showToast('Erro ao salvar: ' + e.message, true);
+  }
+  btn.disabled = false;
+  lbl.textContent = 'Salvar Aluno';
+};
+
+// ── Exclusão ──────────────────────────
+window.openDel = function(key) {
+  delKey = key;
+  const a = allAlunos[key];
+  document.getElementById('delName').textContent = a ? a.nome + ' ' + a.sobrenome : 'este aluno';
+  document.getElementById('delBg').classList.add('show');
+};
+
+window.closeDel = function() {
+  document.getElementById('delBg').classList.remove('show');
+  delKey = null;
+};
+
+window.confirmDelete = async function() {
+  if (!delKey) return;
+  try {
+    await remove(ref(db, 'alunos/' + delKey));
+    showToast('Aluno excluído do Firebase.');
+  } catch (e) {
+    showToast('Erro ao excluir: ' + e.message, true);
+  }
+  closeDel();
+};
+
+// ── Toast ─────────────────────────────
+window.showToast = function(msg, err) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.className = 'toast' + (err ? ' err-toast' : '') + ' show';
+  setTimeout(() => t.className = 'toast' + (err ? ' err-toast' : ''), 3500);
+};
+
+// ── Login ─────────────────────────────
+const ADMIN_PASS = 'miteadmin2025'; // ← Troque esta senha
+
+window.doLogin = function() {
   const u = document.getElementById('loginUser').value.trim();
   const p = document.getElementById('loginPass').value;
-  const err = document.getElementById('loginErr');
-  if((u==='admin'||u==='mite')&&p===PASS){
-    err.classList.remove('show');
-    document.getElementById('loginWrap').style.display='none';
-    document.getElementById('adminPanel').style.display='block';
-    updateMetrics(); renderTable();
-  } else {
-    err.classList.add('show');
-    document.getElementById('loginPass').value='';
-  }
-}
-
-function doLogout(){
-  document.getElementById('loginWrap').style.display='flex';
-  document.getElementById('adminPanel').style.display='none';
-  document.getElementById('loginPass').value='';
-}
-
-function initials(a){return((a.nome||'?')[0]+(a.sobrenome||'?')[0]).toUpperCase();}
-
-function fmtDate(d){if(!d)return'-';const p=d.split('-');return p[2]+'/'+p[1]+'/'+p[0];}
-
-function statusPill(s){
-  if(s==='Ativo') return '<span class="status-pill s-ativo">Ativo</span>';
-  if(s==='Pendente') return '<span class="status-pill s-pend">Pendente</span>';
-  return '<span class="status-pill s-inativo">Inativo</span>';
-}
-
-function renderTable(){
-  const q=(document.getElementById('searchInput').value||'').toLowerCase();
-  const sf=document.getElementById('filterStatus').value;
-  const filtered=alunos.filter(a=>{
-    const match=!q||(a.nome+' '+a.sobrenome+' '+a.email+' '+a.id).toLowerCase().includes(q);
-    const st=!sf||a.status===sf;
-    return match&&st;
-  });
-  const tbody=document.getElementById('alunosTbody');
-  if(!filtered.length){
-    tbody.innerHTML='<tr class="empty-row"><td colspan="7">Nenhum aluno encontrado.</td></tr>';
-  } else {
-    tbody.innerHTML=filtered.map((a,i)=>`
-      <tr>
-        <td style="color:#2a3f5a;font-size:11px;">${i+1}</td>
-        <td><span class="avatar">${initials(a)}</span>${a.nome} ${a.sobrenome}</td>
-        <td style="color:#5ba3ff;">${a.email}</td>
-        <td style="color:#8ba3c4;">${a.area||'-'}</td>
-        <td>${statusPill(a.status)}</td>
-        <td style="color:#4d6a8a;">${fmtDate(a.data)}</td>
-        <td>
-          <button class="act-btn act-edit" onclick="openModal('${a.id}')" title="Editar">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
-          </button>
-          <button class="act-btn act-del" onclick="openDel('${a.id}')" title="Excluir">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></svg>
-          </button>
-        </td>
-      </tr>
-    `).join('');
-  }
-  document.getElementById('countLbl').textContent=`Exibindo ${filtered.length} de ${alunos.length} alunos`;
-}
-
-function updateMetrics(){
-  const total=alunos.length;
-  const ativo=alunos.filter(a=>a.status==='Ativo').length;
-  const pend=alunos.filter(a=>a.status==='Pendente').length;
-  document.getElementById('mTotal').textContent=total;
-  document.getElementById('mAtivo').textContent=ativo;
-  document.getElementById('mPend').textContent=pend;
-  document.getElementById('mRec').textContent='R$ '+(ativo*797).toLocaleString('pt-BR');
-}
-
-function openModal(id){
-  editId=id||null;
-  const a=id?alunos.find(x=>x.id===id):null;
-  document.getElementById('modalTitle').textContent=a?'Editar Aluno':'Novo Aluno';
-  document.getElementById('mNome').value=a?a.nome:'';
-  document.getElementById('mSobrenome').value=a?a.sobrenome:'';
-  document.getElementById('mEmail').value=a?a.email:'';
-  document.getElementById('mCpf').value=a?a.cpf:'';
-  document.getElementById('mTel').value=a?a.tel:'';
-  document.getElementById('mArea').value=a?a.area:'';
-  document.getElementById('mStatus').value=a?a.status:'Pendente';
-  document.getElementById('mData').value=a?a.data:new Date().toISOString().split('T')[0];
-  document.getElementById('mObs').value=a?a.obs:'';
-  document.getElementById('modalBg').classList.add('show');
-}
-
-function closeModal(){document.getElementById('modalBg').classList.remove('show');editId=null;}
-
-function saveAluno(){
-  const nome=document.getElementById('mNome').value.trim();
-  const sob=document.getElementById('mSobrenome').value.trim();
-  const email=document.getElementById('mEmail').value.trim();
-  if(!nome||!sob||!email){showToast('Preencha nome, sobrenome e e-mail.',true);return;}
-  if(editId){
-    const idx=alunos.findIndex(x=>x.id===editId);
-    if(idx>-1){
-      alunos[idx]={...alunos[idx],nome,sobrenome:sob,email,cpf:document.getElementById('mCpf').value,tel:document.getElementById('mTel').value,area:document.getElementById('mArea').value,status:document.getElementById('mStatus').value,data:document.getElementById('mData').value,obs:document.getElementById('mObs').value};
+  if ((u === 'admin' || u === 'mite') && p === ADMIN_PASS) {
+    document.getElementById('loginErr').classList.remove('show');
+    document.getElementById('loginWrap').style.display = 'none';
+    document.getElementById('adminPanel').style.display = 'block';
+    // Renderiza com dados já carregados (se disponíveis)
+    if (Object.keys(allAlunos).length > 0) {
+      updateMetrics(); renderTable();
+      document.getElementById('loadingRow').style.display = 'none';
+      document.getElementById('alunosTable').style.display = 'table';
     }
-    showToast('Aluno atualizado com sucesso.');
   } else {
-    const newId='MITE-'+String(100000+alunos.length+1);
-    alunos.push({id:newId,nome,sobrenome:sob,email,cpf:document.getElementById('mCpf').value,tel:document.getElementById('mTel').value,area:document.getElementById('mArea').value,status:document.getElementById('mStatus').value,data:document.getElementById('mData').value,obs:document.getElementById('mObs').value});
-    showToast('Aluno '+ newId +' cadastrado!');
+    document.getElementById('loginErr').classList.add('show');
+    document.getElementById('loginPass').value = '';
   }
-  closeModal();
-  updateMetrics();
-  renderTable();
-}
+};
 
-function openDel(id){
-  delId=id;
-  const a=alunos.find(x=>x.id===id);
-  document.getElementById('delName').textContent=a?a.nome+' '+a.sobrenome:'este aluno';
-  document.getElementById('delBg').classList.add('show');
-}
+window.doLogout = function() {
+  document.getElementById('loginWrap').style.display = 'flex';
+  document.getElementById('adminPanel').style.display = 'none';
+  document.getElementById('loginPass').value = '';
+};
 
-function closeDel(){document.getElementById('delBg').classList.remove('show');delId=null;}
+// Enter no login
+document.getElementById('loginPass').addEventListener('keydown', e => {
+  if (e.key === 'Enter') window.doLogin();
+});
 
-function confirmDelete(){
-  if(!delId)return;
-  const a=alunos.find(x=>x.id===delId);
-  alunos=alunos.filter(x=>x.id!==delId);
-  closeDel();
-  updateMetrics();
-  renderTable();
-  showToast((a?a.nome+' '+a.sobrenome:'Aluno')+' excluído do banco.');
-}
-
-function showToast(msg,err){
-  const t=document.getElementById('toast');
-  t.textContent=msg;
-  t.className='toast'+(err?' err-toast':'')+' show';
-  setTimeout(()=>t.className='toast'+(err?' err-toast':''),3200);
-}
-
-document.getElementById('loginPass').addEventListener('keydown',e=>{if(e.key==='Enter')doLogin();});
+// Fechar modais clicando fora
+document.getElementById('modalBg').addEventListener('click', e => {
+  if (e.target === document.getElementById('modalBg')) window.closeModal();
+});
+document.getElementById('delBg').addEventListener('click', e => {
+  if (e.target === document.getElementById('delBg')) window.closeDel();
+});
 </script>
+
+<style>
+@keyframes spin { to { transform: rotate(360deg); } }
+</style>
+</body>
+</html>
