@@ -12,7 +12,7 @@ body{font-family:'DM Sans',sans-serif;background:#0a0f1e;min-height:100vh;color:
 .hero{background:linear-gradient(135deg,#0a0f1e 0%,#112240 60%,#0d1b3e 100%);border-bottom:1px solid #1e3a5f;padding:40px 24px 36px;text-align:center;position:relative;overflow:hidden;}
 .hero::before{content:'';position:absolute;top:-60px;left:50%;transform:translateX(-50%);width:500px;height:200px;background:radial-gradient(ellipse,rgba(56,132,255,0.15) 0%,transparent 70%);pointer-events:none;}
 .logo-badge{display:inline-flex;align-items:center;gap:10px;background:rgba(56,132,255,0.12);border:1px solid rgba(56,132,255,0.3);border-radius:40px;padding:6px 18px 6px 10px;margin-bottom:28px;}
-.logo-icon{width:32px;height:32px;background:#3884ff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:15px;}
+.logo-icon{width:32px;height:32px;background:#3884ff;border-radius:50%;display:flex;align-items:center;justify-content:center;}
 .logo-text{font-size:13px;font-weight:500;color:#82aaff;letter-spacing:0.08em;}
 .hero h1{font-family:'Playfair Display',serif;font-size:clamp(26px,5vw,40px);font-weight:700;color:#fff;line-height:1.2;margin-bottom:12px;}
 .hero h1 span{color:#5ba3ff;}
@@ -22,16 +22,15 @@ body{font-family:'DM Sans',sans-serif;background:#0a0f1e;min-height:100vh;color:
 .stat-lbl{font-size:11px;color:#6080a0;letter-spacing:0.06em;margin-top:2px;}
 
 .main-layout{max-width:760px;margin:32px auto 0;padding:0 20px;display:flex;flex-direction:column;gap:22px;}
-
 .section-card{background:#0f1a2e;border:1px solid #1e3255;border-radius:16px;overflow:hidden;}
 .card-header{padding:18px 22px 14px;border-bottom:1px solid #1a2d50;display:flex;align-items:center;gap:12px;}
-.card-icon{width:34px;height:34px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0;}
+.card-icon{width:34px;height:34px;border-radius:10px;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
 .icon-blue{background:rgba(56,132,255,0.15);}
 .icon-green{background:rgba(34,197,94,0.12);}
 .icon-amber{background:rgba(251,191,36,0.12);}
-.card-title{font-size:14px;font-weight:600;color:#d0e0ff;letter-spacing:0.01em;}
+.card-title{font-size:14px;font-weight:600;color:#d0e0ff;}
 .card-sub{font-size:11px;color:#4d6a8a;margin-top:2px;}
-.step-badge{margin-left:auto;font-size:11px;font-weight:600;background:rgba(56,132,255,0.1);color:#5ba3ff;border:1px solid rgba(91,163,255,0.2);border-radius:20px;padding:3px 12px;letter-spacing:0.04em;}
+.step-badge{margin-left:auto;font-size:11px;font-weight:600;background:rgba(56,132,255,0.1);color:#5ba3ff;border:1px solid rgba(91,163,255,0.2);border-radius:20px;padding:3px 12px;}
 .card-body{padding:20px 22px;}
 
 .form-row{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px;}
@@ -51,7 +50,7 @@ body{font-family:'DM Sans',sans-serif;background:#0a0f1e;min-height:100vh;color:
 
 .strength-bar{display:flex;gap:4px;margin-top:6px;}
 .strength-seg{height:3px;flex:1;border-radius:2px;background:#1a2d50;transition:background 0.3s;}
-.seg-weak{background:#e24b4a;} .seg-med{background:#f59e0b;} .seg-str{background:#22c55e;}
+.seg-weak{background:#e24b4a;}.seg-med{background:#f59e0b;}.seg-str{background:#22c55e;}
 .strength-lbl{font-size:10px;color:#4d6a8a;margin-top:3px;}
 
 .security-note{display:flex;align-items:center;gap:8px;background:rgba(34,197,94,0.07);border:1px solid rgba(34,197,94,0.15);border-radius:8px;padding:10px 14px;margin-top:14px;font-size:12px;color:#5ba37a;}
@@ -62,7 +61,7 @@ body{font-family:'DM Sans',sans-serif;background:#0a0f1e;min-height:100vh;color:
 .db-row:last-child{border-bottom:none;}
 .db-dot{width:7px;height:7px;border-radius:50%;background:#22c55e;flex-shrink:0;animation:pulse 2s infinite;}
 .db-dot.pending{background:#f59e0b;animation:none;}
-.db-dot.error{background:#e24b4a;animation:none;}
+.db-dot.error-dot{background:#e24b4a;animation:none;}
 @keyframes pulse{0%,100%{opacity:1;}50%{opacity:0.4;}}
 .db-key{color:#82aaff;font-weight:500;font-family:monospace;font-size:10px;margin-left:auto;}
 
@@ -76,8 +75,8 @@ body{font-family:'DM Sans',sans-serif;background:#0a0f1e;min-height:100vh;color:
 .price-period{font-size:12px;color:#4d6a8a;}
 .module-pills{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px;}
 .module-pill{font-size:11px;background:rgba(56,132,255,0.08);border:1px solid rgba(56,132,255,0.2);color:#5ba3ff;border-radius:20px;padding:3px 12px;}
-.infinitepay-btn{width:100%;background:#1f6feb;border:none;border-radius:10px;padding:13px;font-size:14px;font-weight:600;color:#fff;cursor:pointer;font-family:'DM Sans',sans-serif;display:flex;align-items:center;justify-content:center;gap:8px;transition:background 0.2s;}
-.infinitepay-btn:hover{background:#2d7df5;}
+.checkout-btn{width:100%;background:#1f6feb;border:none;border-radius:10px;padding:13px;font-size:14px;font-weight:600;color:#fff;cursor:pointer;font-family:'DM Sans',sans-serif;display:flex;align-items:center;justify-content:center;gap:8px;transition:background 0.2s;}
+.checkout-btn:hover{background:#2d7df5;}
 .pay-info-row{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap;}
 .pay-pill{display:flex;align-items:center;gap:5px;font-size:11px;color:#4d6a8a;background:rgba(255,255,255,0.03);border:1px solid #1e3255;border-radius:20px;padding:4px 10px;}
 
@@ -85,11 +84,14 @@ body{font-family:'DM Sans',sans-serif;background:#0a0f1e;min-height:100vh;color:
 .submit-btn:hover:not(:disabled){background:#4a96ff;}
 .submit-btn:disabled{opacity:0.5;cursor:not-allowed;}
 
-.spinner{width:16px;height:16px;border:2px solid rgba(255,255,255,0.3);border-top-color:#fff;border-radius:50%;animation:spin 0.7s linear infinite;display:none;}
 @keyframes spin{to{transform:rotate(360deg);}}
+.spinner{width:16px;height:16px;border:2px solid rgba(255,255,255,0.3);border-top-color:#fff;border-radius:50%;animation:spin 0.7s linear infinite;display:none;flex-shrink:0;}
 
-/* MODAL SUCESSO */
-.success-modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.7);z-index:999;align-items:center;justify-content:center;padding:20px;}
+.firebase-err{background:rgba(226,75,74,0.08);border:1px solid rgba(226,75,74,0.25);border-radius:10px;padding:12px 16px;margin-top:12px;font-size:12px;color:#e24b4a;display:none;line-height:1.5;}
+.firebase-err.show{display:block;}
+
+/* MODAL */
+.success-modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.75);z-index:999;align-items:center;justify-content:center;padding:20px;}
 .success-modal.show{display:flex;}
 .success-box{background:#0f1a2e;border:1px solid #22c55e;border-radius:20px;padding:36px 32px;max-width:420px;width:100%;text-align:center;animation:popIn 0.3s ease;}
 @keyframes popIn{from{transform:scale(0.9);opacity:0;}to{transform:scale(1);opacity:1;}}
@@ -99,10 +101,6 @@ body{font-family:'DM Sans',sans-serif;background:#0a0f1e;min-height:100vh;color:
 .success-id{font-size:12px;background:#080f1c;border:1px solid #1e3255;border-radius:8px;padding:8px 16px;font-family:monospace;color:#5ba3ff;margin:12px 0;display:inline-block;}
 .close-success{margin-top:16px;background:#3884ff;border:none;border-radius:10px;padding:12px 28px;font-size:14px;font-weight:600;color:#fff;cursor:pointer;font-family:'DM Sans',sans-serif;}
 
-/* ERRO FIREBASE */
-.firebase-err{background:rgba(226,75,74,0.08);border:1px solid rgba(226,75,74,0.25);border-radius:10px;padding:12px 16px;margin-top:12px;font-size:12px;color:#e24b4a;display:none;}
-.firebase-err.show{display:block;}
-
 @media(max-width:540px){.form-row{grid-template-columns:1fr;}.stats-row{gap:20px;}}
 </style>
 </head>
@@ -111,7 +109,9 @@ body{font-family:'DM Sans',sans-serif;background:#0a0f1e;min-height:100vh;color:
 <!-- HERO -->
 <div class="hero">
   <div class="logo-badge">
-    <div class="logo-icon">🎓</div>
+    <div class="logo-icon">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+    </div>
     <span class="logo-text">PROJETO MITE</span>
   </div>
   <h1>Mentoria em <span>Inovação</span><br>Tecnológica em Educação</h1>
@@ -192,7 +192,7 @@ body{font-family:'DM Sans',sans-serif;background:#0a0f1e;min-height:100vh;color:
           <label>Senha de Acesso</label>
           <div class="password-wrap">
             <input type="password" id="senha" placeholder="Mínimo 8 caracteres">
-            <button class="toggle-pass" type="button" onclick="togglePass('senha',this)">👁</button>
+            <button class="toggle-pass" id="toggleSenha">👁</button>
           </div>
           <div class="strength-bar">
             <div class="strength-seg" id="s1"></div>
@@ -207,7 +207,7 @@ body{font-family:'DM Sans',sans-serif;background:#0a0f1e;min-height:100vh;color:
           <label>Confirmar Senha</label>
           <div class="password-wrap">
             <input type="password" id="confirm" placeholder="Repita a senha">
-            <button class="toggle-pass" type="button" onclick="togglePass('confirm',this)">👁</button>
+            <button class="toggle-pass" id="toggleConfirm">👁</button>
           </div>
           <div class="err-msg" id="err-confirm">Senhas não conferem</div>
         </div>
@@ -218,13 +218,12 @@ body{font-family:'DM Sans',sans-serif;background:#0a0f1e;min-height:100vh;color:
         Dados salvos com segurança no Firebase. Acesso ao ambiente protegido por senha.
       </div>
 
-      <!-- Status banco de dados -->
       <div class="db-status">
-        <div class="db-title">BANCO DE DADOS — mite-mentoria (Firebase)</div>
+        <div class="db-title">BANCO DE DADOS — mite-mentoria (Firebase Realtime Database)</div>
         <div class="db-row">
-          <div class="db-dot" id="dotConn"></div>
+          <div class="db-dot pending" id="dotConn"></div>
           <span>Conexão Firebase:</span>
-          <span class="db-key" id="lblConn">Verificando...</span>
+          <span class="db-key" id="lblConn">Inicializando...</span>
         </div>
         <div class="db-row">
           <div class="db-dot pending" id="dotReg"></div>
@@ -236,16 +235,9 @@ body{font-family:'DM Sans',sans-serif;background:#0a0f1e;min-height:100vh;color:
           <span>Status de pagamento:</span>
           <span class="db-key" id="lblPay">Pendente checkout</span>
         </div>
-        <div class="db-row">
-          <div class="db-dot pending" id="dotAcc"></div>
-          <span>Liberação de acesso:</span>
-          <span class="db-key" id="lblAcc">Aguardando pagamento</span>
-        </div>
       </div>
 
-      <div class="firebase-err" id="firebaseErr">
-        ⚠ Erro ao salvar no Firebase. Verifique sua conexão e tente novamente.
-      </div>
+      <div class="firebase-err" id="firebaseErr"></div>
 
     </div>
   </div>
@@ -254,7 +246,7 @@ body{font-family:'DM Sans',sans-serif;background:#0a0f1e;min-height:100vh;color:
   <div class="section-card">
     <div class="card-header">
       <div class="card-icon icon-green">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#22c55e" stroke-width="2"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#22c55e" stroke-width="2"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
       </div>
       <div>
         <div class="card-title">Pagamento — InfinitePay</div>
@@ -282,7 +274,7 @@ body{font-family:'DM Sans',sans-serif;background:#0a0f1e;min-height:100vh;color:
           <div class="module-pill">Chatbot MIA 24h</div>
           <div class="module-pill">120 dias</div>
         </div>
-        <button class="infinitepay-btn" onclick="goToCheckout()">
+        <button class="checkout-btn" id="checkoutBtn">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
           Ir para Checkout InfinitePay
         </button>
@@ -310,9 +302,11 @@ body{font-family:'DM Sans',sans-serif;background:#0a0f1e;min-height:100vh;color:
     </div>
     <div class="card-body">
       <p style="font-size:13px;color:#4d6a8a;margin-bottom:16px;line-height:1.6;">
-        Ao confirmar, seus dados serão salvos no banco Firebase <span style="color:#82aaff;font-family:monospace;">mite-mentoria</span> e você será redirecionado para o checkout InfinitePay. Após o pagamento, o acesso será liberado automaticamente.
+        Ao confirmar, seus dados serão salvos no banco Firebase
+        <span style="color:#82aaff;font-family:monospace;font-size:12px;">mite-mentoria</span>
+        e você será redirecionado para o checkout InfinitePay. Após o pagamento, o acesso será liberado automaticamente.
       </p>
-      <button class="submit-btn" id="submitBtn" onclick="submitForm()">
+      <button class="submit-btn" id="submitBtn">
         <div class="spinner" id="spinner"></div>
         <span id="submitLabel">Confirmar Inscrição e Ir ao Pagamento</span>
       </button>
@@ -326,113 +320,62 @@ body{font-family:'DM Sans',sans-serif;background:#0a0f1e;min-height:100vh;color:
   <div class="success-box">
     <div class="success-icon">✓</div>
     <h2>Inscrição Registrada!</h2>
-    <p>Seus dados foram salvos com sucesso no banco Firebase.</p>
+    <p>Seus dados foram salvos com sucesso no Firebase.</p>
     <div class="success-id" id="successId">ID: MITE-000000</div>
-    <p>Você será redirecionado para o checkout InfinitePay para concluir o pagamento e liberar seu acesso.</p>
-    <button class="close-success" onclick="closeModalAndPay()">Continuar para Pagamento →</button>
+    <p>Clique abaixo para concluir o pagamento e liberar seu acesso.</p>
+    <button class="close-success" id="btnContinuar">Continuar para Pagamento →</button>
   </div>
 </div>
 
-<!-- Firebase SDK via CDN (módulo ES) -->
+<!-- ═══════════════════════════════════════════════════
+     SCRIPT ÚNICO — Firebase + toda a lógica do form
+     Tudo em um module só, sem dependência de window.*
+     ═══════════════════════════════════════════════════ -->
 <script type="module">
-import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
-import { getDatabase, ref, push, set, serverTimestamp, onValue } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js";
+import { initializeApp }  from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+import { getDatabase, ref, push, set, onValue, serverTimestamp }
+  from "https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js";
 
-// ══════════════════════════════════════
-// CONFIGURAÇÃO FIREBASE
-// ══════════════════════════════════════
+// ── Firebase config ───────────────────
 const firebaseConfig = {
-  apiKey: "AIzaSyDqaPh7zqRj-MKPdeV_zui1kQgf3Rq9MjE",
-  authDomain: "mite-mentoria.firebaseapp.com",
-  databaseURL: "https://mite-mentoria-default-rtdb.firebaseio.com",
-  projectId: "mite-mentoria",
-  storageBucket: "mite-mentoria.firebasestorage.app",
+  apiKey:            "AIzaSyDqaPh7zqRj-MKPdeV_zui1kQgf3Rq9MjE",
+  authDomain:        "mite-mentoria.firebaseapp.com",
+  databaseURL:       "https://mite-mentoria-default-rtdb.firebaseio.com",
+  projectId:         "mite-mentoria",
+  storageBucket:     "mite-mentoria.firebasestorage.app",
   messagingSenderId: "883505360749",
-  appId: "1:883505360749:web:3982bb6709e79fbc9fb464"
+  appId:             "1:883505360749:web:3982bb6709e79fbc9fb464"
 };
 
 const app = initializeApp(firebaseConfig);
 const db  = getDatabase(app);
 
-// Teste de conexão ao carregar
-const connRef = ref(db, '.info/connected');
-onValue(connRef, (snap) => {
-  const online = snap.val();
+// ── IDs gerados ───────────────────────
+let miteIdGerado = '';
+
+// ── Monitorar conexão ─────────────────
+onValue(ref(db, '.info/connected'), snap => {
+  const online = snap.val() === true;
   const dot = document.getElementById('dotConn');
   const lbl = document.getElementById('lblConn');
-  if (online) {
-    dot.className = 'db-dot';
-    lbl.textContent = 'CONECTADO';
-    lbl.style.color = '#22c55e';
-  } else {
-    dot.className = 'db-dot error';
-    lbl.textContent = 'OFFLINE';
-    lbl.style.color = '#e24b4a';
-  }
+  dot.className = 'db-dot' + (online ? '' : ' error-dot');
+  lbl.textContent = online ? 'CONECTADO' : 'OFFLINE';
+  lbl.style.color  = online ? '#22c55e'  : '#e24b4a';
 });
 
-// Expõe saveAluno para o escopo global
-window.saveAlunoFirebase = async function(aluno) {
-  const alunosRef = ref(db, 'alunos');
-  const novoRef   = push(alunosRef);          // gera ID único automático
-  const miteId    = 'MITE-' + Date.now().toString().slice(-6);
+// ── Helpers de formulário ─────────────
+function val(id) { return document.getElementById(id).value.trim(); }
+function el(id)  { return document.getElementById(id); }
 
-  await set(novoRef, {
-    ...aluno,
-    miteId,
-    status: 'Pendente',
-    pagamento: 'Aguardando',
-    dataInscricao: new Date().toISOString(),
-    criadoEm: serverTimestamp()
-  });
-  return miteId;
-};
-</script>
-
-<script>
-// ══════════════════════════════════════
-// UTILITÁRIOS DE FORMULÁRIO
-// ══════════════════════════════════════
-function togglePass(id, btn) {
-  const inp = document.getElementById(id);
-  inp.type = inp.type === 'password' ? 'text' : 'password';
-  btn.textContent = inp.type === 'password' ? '👁' : '🙈';
+function setDot(id, state) {
+  // state: 'ok' | 'pending' | 'error'
+  const map = { ok:'db-dot', pending:'db-dot pending', error:'db-dot error-dot' };
+  el(id).className = map[state] || 'db-dot pending';
 }
 
-document.getElementById('cpf').addEventListener('input', function() {
-  let v = this.value.replace(/\D/g,'');
-  if (v.length > 9) v = v.replace(/(\d{3})(\d{3})(\d{3})(\d{0,2})/,'$1.$2.$3-$4');
-  else if (v.length > 6) v = v.replace(/(\d{3})(\d{3})(\d{0,3})/,'$1.$2.$3');
-  else if (v.length > 3) v = v.replace(/(\d{3})(\d{0,3})/,'$1.$2');
-  this.value = v;
-});
-
-document.getElementById('tel').addEventListener('input', function() {
-  let v = this.value.replace(/\D/g,'');
-  if (v.length > 10) v = v.replace(/(\d{2})(\d{5})(\d{0,4})/,'($1) $2-$3');
-  else if (v.length > 6) v = v.replace(/(\d{2})(\d{4})(\d{0,4})/,'($1) $2-$3');
-  else if (v.length > 2) v = v.replace(/(\d{2})(\d{0,5})/,'($1) $2');
-  this.value = v;
-});
-
-document.getElementById('senha').addEventListener('input', function() {
-  const v = this.value;
-  const segs = ['s1','s2','s3','s4'].map(id => document.getElementById(id));
-  segs.forEach(s => s.className = 'strength-seg');
-  let score = 0;
-  if (v.length >= 8) score++;
-  if (/[A-Z]/.test(v)) score++;
-  if (/[0-9]/.test(v)) score++;
-  if (/[^A-Za-z0-9]/.test(v)) score++;
-  const labels = ['','Fraca','Média','Forte','Muito forte'];
-  const cls    = ['','seg-weak','seg-med','seg-str','seg-str'];
-  document.getElementById('slbl').textContent = labels[score] || 'Muito fraca';
-  for (let i = 0; i < score; i++) segs[i].classList.add(cls[score]);
-});
-
 function validateField(fieldId, errId, checkFn) {
-  const inp = document.getElementById(fieldId);
-  const err = document.getElementById(errId);
+  const inp = el(fieldId);
+  const err = el(errId);
   const fg  = inp.closest('.form-group');
   const ok  = checkFn(inp.value.trim());
   fg.classList.toggle('field-error', !ok);
@@ -440,10 +383,74 @@ function validateField(fieldId, errId, checkFn) {
   return ok;
 }
 
-// ══════════════════════════════════════
-// SUBMIT PRINCIPAL
-// ══════════════════════════════════════
-async function submitForm() {
+function showFirebaseErr(msg) {
+  const box = el('firebaseErr');
+  box.textContent = msg;
+  box.classList.add('show');
+}
+function hideFirebaseErr() { el('firebaseErr').classList.remove('show'); }
+
+// ── Máscaras ──────────────────────────
+el('cpf').addEventListener('input', function() {
+  let v = this.value.replace(/\D/g,'');
+  if (v.length > 9)      v = v.replace(/(\d{3})(\d{3})(\d{3})(\d{0,2})/,'$1.$2.$3-$4');
+  else if (v.length > 6) v = v.replace(/(\d{3})(\d{3})(\d{0,3})/,'$1.$2.$3');
+  else if (v.length > 3) v = v.replace(/(\d{3})(\d{0,3})/,'$1.$2');
+  this.value = v;
+});
+
+el('tel').addEventListener('input', function() {
+  let v = this.value.replace(/\D/g,'');
+  if (v.length > 10)     v = v.replace(/(\d{2})(\d{5})(\d{0,4})/,'($1) $2-$3');
+  else if (v.length > 6) v = v.replace(/(\d{2})(\d{4})(\d{0,4})/,'($1) $2-$3');
+  else if (v.length > 2) v = v.replace(/(\d{2})(\d{0,5})/,'($1) $2');
+  this.value = v;
+});
+
+// ── Força da senha ────────────────────
+el('senha').addEventListener('input', function() {
+  const v = this.value;
+  const segs = [el('s1'),el('s2'),el('s3'),el('s4')];
+  segs.forEach(s => s.className = 'strength-seg');
+  let score = 0;
+  if (v.length >= 8)           score++;
+  if (/[A-Z]/.test(v))         score++;
+  if (/[0-9]/.test(v))         score++;
+  if (/[^A-Za-z0-9]/.test(v)) score++;
+  const labels = ['','Fraca','Média','Forte','Muito forte'];
+  const cls    = ['','seg-weak','seg-med','seg-str','seg-str'];
+  el('slbl').textContent = labels[score] || 'Muito fraca';
+  for (let i = 0; i < score; i++) segs[i].classList.add(cls[score]);
+});
+
+// ── Toggle senha ──────────────────────
+el('toggleSenha').addEventListener('click', () => {
+  const inp = el('senha');
+  inp.type = inp.type === 'password' ? 'text' : 'password';
+  el('toggleSenha').textContent = inp.type === 'password' ? '👁' : '🙈';
+});
+el('toggleConfirm').addEventListener('click', () => {
+  const inp = el('confirm');
+  inp.type = inp.type === 'password' ? 'text' : 'password';
+  el('toggleConfirm').textContent = inp.type === 'password' ? '👁' : '🙈';
+});
+
+// ── Checkout InfinitePay ──────────────
+el('checkoutBtn').addEventListener('click', () => {
+  // ← Substitua pela URL real do seu checkout InfinitePay
+  window.open('https://infinitepay.io/checkout', '_blank');
+});
+
+// ── Modal sucesso ─────────────────────
+el('btnContinuar').addEventListener('click', () => {
+  el('successModal').classList.remove('show');
+  window.open('https://infinitepay.io/checkout', '_blank');
+});
+
+// ── SUBMIT PRINCIPAL ──────────────────
+el('submitBtn').addEventListener('click', async () => {
+
+  // Validações
   let valid = true;
   valid &= validateField('nome',     'err-nome',     v => v.length >= 2);
   valid &= validateField('sobrenome','err-sobrenome',v => v.length >= 2);
@@ -453,76 +460,78 @@ async function submitForm() {
   valid &= validateField('prof',     'err-prof',     v => v !== '');
   valid &= validateField('senha',    'err-senha',    v => v.length >= 8);
 
-  const senha   = document.getElementById('senha').value;
-  const confirm = document.getElementById('confirm').value;
-  const fgC     = document.getElementById('fg-confirm');
-  const errC    = document.getElementById('err-confirm');
+  const senha   = el('senha').value;
+  const confirm = el('confirm').value;
+  const fgC     = el('fg-confirm');
+  const errC    = el('err-confirm');
   const senhasOk = senha === confirm && confirm.length > 0;
   fgC.classList.toggle('field-error', !senhasOk);
   errC.classList.toggle('show', !senhasOk);
   if (!senhasOk) valid = false;
 
-  if (!valid) return;
+  if (!valid) {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    return;
+  }
 
-  // UI de loading
-  const btn     = document.getElementById('submitBtn');
-  const spinner = document.getElementById('spinner');
-  const label   = document.getElementById('submitLabel');
-  btn.disabled      = true;
+  // UI loading
+  const btn     = el('submitBtn');
+  const spinner = el('spinner');
+  const label   = el('submitLabel');
+  btn.disabled        = true;
   spinner.style.display = 'block';
-  label.textContent = 'Salvando no Firebase...';
+  label.textContent   = 'Salvando no Firebase...';
+  hideFirebaseErr();
+  setDot('dotReg', 'pending');
+  el('lblReg').textContent = 'Gravando...';
 
-  // Atualiza dots
-  document.getElementById('dotReg').className = 'db-dot';
-  document.getElementById('lblReg').textContent = 'Salvando...';
-  document.getElementById('firebaseErr').classList.remove('show');
-
+  // Dados do aluno (NUNCA salvar senha em texto puro)
   const aluno = {
-    nome:      document.getElementById('nome').value.trim(),
-    sobrenome: document.getElementById('sobrenome').value.trim(),
-    email:     document.getElementById('email').value.trim(),
-    cpf:       document.getElementById('cpf').value.trim(),
-    tel:       document.getElementById('tel').value.trim(),
-    area:      document.getElementById('prof').value,
-    // NUNCA salvar senha em texto puro — aqui salvamos apenas indicador
-    senhaDefinida: true
+    nome:         val('nome'),
+    sobrenome:    val('sobrenome'),
+    email:        val('email'),
+    cpf:          val('cpf'),
+    tel:          val('tel'),
+    area:         val('prof'),
+    status:       'Pendente',
+    pagamento:    'Aguardando',
+    senhaDefinida: true,
+    dataInscricao: new Date().toISOString(),
+    criadoEm:     serverTimestamp()
   };
 
   try {
-    const miteId = await window.saveAlunoFirebase(aluno);
+    // Salva no Firebase — push() gera chave única automática
+    const novoRef = push(ref(db, 'alunos'));
+    miteIdGerado  = 'MITE-' + Date.now().toString().slice(-6);
 
-    // Atualiza status visual
-    document.getElementById('dotReg').className = 'db-dot';
-    document.getElementById('lblReg').textContent = miteId;
-    document.getElementById('dotPay').className = 'db-dot';
-    document.getElementById('lblPay').textContent = 'Aguardando checkout';
+    await set(novoRef, { ...aluno, miteId: miteIdGerado });
 
-    // Mostra modal sucesso
-    document.getElementById('successId').textContent = 'ID: ' + miteId;
-    document.getElementById('successModal').classList.add('show');
+    // Sucesso visual
+    setDot('dotReg', 'ok');
+    el('lblReg').textContent  = miteIdGerado;
+    setDot('dotPay', 'pending');
+    el('lblPay').textContent  = 'Aguardando checkout';
+
+    el('successId').textContent = 'ID: ' + miteIdGerado;
+    el('successModal').classList.add('show');
 
   } catch (err) {
     console.error('Firebase error:', err);
-    document.getElementById('dotReg').className = 'db-dot error';
-    document.getElementById('lblReg').textContent = 'ERRO AO SALVAR';
-    document.getElementById('firebaseErr').classList.add('show');
-    document.getElementById('firebaseErr').textContent =
-      '⚠ Erro ao salvar: ' + (err.message || 'Verifique sua conexão.');
-    btn.disabled = false;
+    setDot('dotReg', 'error');
+    el('lblReg').textContent = 'ERRO';
+    showFirebaseErr(
+      '⚠ Erro ao salvar no Firebase: ' + (err.message || err) +
+      '\n\nVerifique as Regras do Realtime Database no console Firebase: ' +
+      'a regra ".write" em "alunos" precisa ser true.'
+    );
+    btn.disabled        = false;
     spinner.style.display = 'none';
-    label.textContent = 'Confirmar Inscrição e Ir ao Pagamento';
+    label.textContent   = 'Confirmar Inscrição e Ir ao Pagamento';
   }
-}
-
-function closeModalAndPay() {
-  document.getElementById('successModal').classList.remove('show');
-  goToCheckout();
-}
-
-function goToCheckout() {
-  // ← Substitua pela URL real do seu checkout InfinitePay
-  window.open('https://loja.infinitepay.io/decastro247/pen6874-mite---mentoria---plano---premium');
- }
+});
 </script>
+
 </body>
 </html>
+
