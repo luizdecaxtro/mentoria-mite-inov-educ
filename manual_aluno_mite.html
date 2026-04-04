@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Manual do Aluno — MITE</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@400;500;600&display=swap');
+*{box-sizing:border-box;margin:0;padding:0;}
+:root{--gold:#b8882a;--dark:#1c1714;--bg:#faf6f1;--surface:#fff;--border:#e2d5c8;--text:#2a2a2a;--muted:#888;}
+body{font-family:'DM Sans',sans-serif;background:#f5f0e8;color:var(--text);min-height:100vh;}
+
+/* HEADER */
+.doc-header{background:linear-gradient(135deg,#1c1714,#2d2420);color:#faf6f1;padding:0;}
+.header-top{max-width:860px;margin:0 auto;padding:32px 24px 24px;border-bottom:1px solid rgba(184,136,42,.2);}
+.header-badge{display:inline-block;font-size:11px;font-weight:600;letter-spacing:.08em;color:#d4a030;background:rgba(184,136,42,.12);border:1px solid rgba(184,136,42,.25);border-radius:20px;padding:4px 14px;margin-bottom:16px;}
+.header-title{font-family:'Playfair Display',serif;font-size:clamp(26px,5vw,42px);line-height:1.15;margin-bottom:8px;}
+.header-title span{color:#d4a030;}
+.header-sub{font-size:14px;color:rgba(250,246,241,.6);margin-bottom:20px;}
+.header-meta{display:flex;gap:16px;flex-wrap:wrap;font-size:12px;color:rgba(250,246,241,.5);}
+.header-meta span{display:flex;align-items:center;gap:5px;}
+
+/* NAV ÍNDICE */
+.doc-nav{background:#1c1714;border-bottom:1px solid rgba(184,136,42,.15);}
+.nav-inner{max-width:860px;margin:0 auto;padding:0 24px;display:flex;gap:0;overflow-x:auto;}
+.nav-inner::-webkit-scrollbar{height:2px;}
+.nav-link{padding:12px 16px;font-size:12px;color:rgba(250,246,241,.45);white-space:nowrap;cursor:pointer;border-bottom:2px solid transparent;transition:all .2s;text-decoration:none;display:block;}
+.nav-link:hover{color:#d4a030;}
+.nav-link.active{color:#d4a030;border-bottom-color:#d4a030;}
+
+/* CONTEÚDO */
+.doc-body{max-width:860px;margin:0 auto;padding:40px 24px 80px;}
+
+/* SEÇÕES */
+.section{margin-bottom:56px;}
+.section-header{display:flex;align-items:center;gap:14px;margin-bottom:24px;padding-bottom:14px;border-bottom:2px solid var(--border);}
+.section-num{width:42px;height:42px;background:var(--dark);border:2px solid var(--gold);border-radius:10px;display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-size:16px;font-weight:700;color:#d4a030;flex-shrink:0;}
+.section-title{font-family:'Playfair Display',serif;font-size:clamp(18px,3vw,24px);color:var(--dark);}
+.section-sub{font-size:12px;color:var(--muted);margin-top:2px;}
+
+h2{font-family:'DM Sans',sans-serif;font-size:15px;font-weight:600;color:var(--dark);margin:28px 0 12px;}
+h3{font-size:13px;font-weight:600;color:#555;margin:20px 0 8px;text-transform:uppercase;letter-spacing:.05em;}
+
+p{font-size:14px;line-height:1.8;color:#333;margin-bottom:12px;}
+
+/* HIGHLIGHT BOX */
+.highlight{background:#fffbf0;border-left:4px solid var(--gold);border-radius:0 10px 10px 0;padding:14px 18px;margin:18px 0;font-size:13px;color:#3a2e28;line-height:1.7;font-style:italic;}
+
+/* TABELA INFO */
+.info-table{width:100%;border-collapse:collapse;margin:16px 0;border-radius:10px;overflow:hidden;border:1px solid var(--border);}
+.info-table tr:nth-child(odd) td:first-child{background:#2d2420;}
+.info-table tr:nth-child(even) td:first-child{background:#1c1714;}
+.info-table td:first-child{padding:10px 16px;font-size:12px;font-weight:600;color:#d4a030;width:35%;border-right:1px solid rgba(184,136,42,.2);}
+.info-table td:last-child{padding:10px 16px;font-size:13px;color:var(--text);background:#fff;}
+.info-table tr:not(:last-child) td{border-bottom:1px solid var(--border);}
+
+/* STEPS */
+.steps{display:flex;flex-direction:column;gap:10px;margin:16px 0;}
+.step{display:flex;gap:14px;align-items:flex-start;background:#fff;border:1px solid var(--border);border-radius:12px;padding:14px 16px;}
+.step-num{width:32px;height:32px;background:var(--gold);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;color:var(--dark);flex-shrink:0;}
+.step-body{flex:1;}
+.step-title{font-size:13px;font-weight:600;color:var(--dark);margin-bottom:3px;}
+.step-desc{font-size:12px;color:var(--muted);line-height:1.5;}
+
+/* MÓDULO CARD */
+.mod-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px;margin:16px 0;}
+.mod-card{background:#fff;border:1px solid var(--border);border-radius:12px;padding:16px;}
+.mod-card-num{font-size:10px;font-weight:600;color:var(--muted);letter-spacing:.06em;margin-bottom:6px;}
+.mod-card-title{font-size:14px;font-weight:600;color:var(--dark);margin-bottom:6px;line-height:1.3;}
+.mod-card-desc{font-size:12px;color:var(--muted);line-height:1.5;margin-bottom:10px;}
+.mod-card-tag{display:inline-block;font-size:10px;background:#f5f0e8;color:#b8882a;border:1px solid #e2d5c8;border-radius:20px;padding:2px 10px;}
+
+/* LISTAS */
+ul,ol{padding-left:20px;margin:10px 0 14px;}
+li{font-size:14px;line-height:1.8;color:#333;margin-bottom:4px;}
+li strong{color:var(--dark);}
+
+/* GLOSSÁRIO TABLE */
+.gloss-table{width:100%;border-collapse:collapse;margin:16px 0;font-size:13px;}
+.gloss-table th{background:var(--dark);color:#d4a030;padding:10px 14px;text-align:left;font-weight:600;font-size:12px;letter-spacing:.04em;}
+.gloss-table td{padding:9px 14px;border-bottom:1px solid var(--border);vertical-align:top;line-height:1.55;}
+.gloss-table tr:nth-child(even) td{background:#faf6f1;}
+.gloss-table td:first-child{font-weight:600;color:var(--dark);white-space:nowrap;}
+
+/* AVISO */
+.alert{background:#fff8e7;border:1px solid #f0d060;border-radius:10px;padding:14px 18px;margin:16px 0;font-size:13px;color:#7a5c00;line-height:1.6;}
+.alert-title{font-weight:600;margin-bottom:4px;}
+
+/* RODAPÉ */
+.doc-footer{background:var(--dark);color:rgba(250,246,241,.5);text-align:center;padding:28px 24px;font-size:12px;line-height:1.8;}
+.doc-footer a{color:#d4a030;text-decoration:none;}
+
+/* BOTÃO VOLTAR AO TOPO */
+.back-top{position:fixed;bottom:28px;right:28px;width:44px;height:44px;background:var(--dark);border:1px solid var(--gold);border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;opacity:0;transition:opacity .3s;z-index:99;}
+.back-top.show{opacity:1;}
+.back-top:hover{background:#3a2e28;}
+
+/* PRINT */
+@media print{.doc-nav,.back-top{display:none!important;}.doc-header{background:#1c1714!important;-webkit-print-color-adjust:exact;}}
+
+@media(max-width:600px){.mod-cards{grid-template-columns:1fr;}}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="doc-header">
+  <div class="header-top">
+    <div class="header-badge">PROJETO MITE</div>
+    <div class="header-title">Manual do <span>Aluno</span></div>
+    <div class="header-sub">Mentoria de Inovação Tecnológica em Educação · Guia completo de operação do sistema</div>
+    <div class="header-meta">
+      <span>📅 2025</span>
+      <span>👤 Luiz de Castro · Mestre em Gestão e Administração</span>
+      <span>🌐 lojasdecastro.com.br</span>
+    </div>
+  </div>
+</div>
+
+<!-- NAV -->
+<div class="doc-nav">
+  <div class="nav-inner">
+    <a class="nav-link active" href="#s1" onclick="setActive(this)">Bem-vindo</a>
+    <a class="nav-link" href="#s2" onclick="setActive(this)">Como funciona</a>
+    <a class="nav-link" href="#s3" onclick="setActive(this)">Os 5 módulos</a>
+    <a class="nav-link" href="#s4" onclick="setActive(this)">Avaliação</a>
+    <a class="nav-link" href="#s5" onclick="setActive(this)">Segurança</a>
+    <a class="nav-link" href="#s6" onclick="setActive(this)">Suporte</a>
+    <a class="nav-link" href="#s7" onclick="setActive(this)">Glossário</a>
+  </div>
+</div>
+
+<!-- CORPO -->
+<div class="doc-body">
+
+  <!-- ══ SEÇÃO 1 ══ -->
+  <div class="section" id="s1">
+    <div class="section-header">
+      <div class="section-num">1</div>
+      <div>
+        <div class="section-title">Bem-vindo ao Projeto MITE</div>
+        <div class="section-sub">Apresentação e dados do programa</div>
+      </div>
+    </div>
+
+    <p>Parabéns pela sua decisão! Ao se inscrever na <strong>Mentoria de Inovação Tecnológica em Educação (MITE)</strong>, você deu um passo concreto em direção à transformação da sua prática educacional por meio da tecnologia.</p>
+    <p>Este manual explica tudo o que você precisa saber para navegar pelo sistema, aproveitar cada recurso disponível e concluir o programa com sucesso — incluindo a emissão do seu <strong>Certificado Digital</strong>.</p>
+
+    <div class="highlight">"A inovação em educação não é sobre substituir o professor pela tecnologia — é sobre ampliar o seu alcance, o seu impacto e a qualidade do que você entrega." — Luiz de Castro</div>
+
+    <h2>Dados do programa</h2>
+    <table class="info-table">
+      <tr><td>Programa</td><td>Mentoria de Inovação Tecnológica em Educação — MITE</td></tr>
+      <tr><td>Autor</td><td>Luiz de Castro — Mestre em Gestão e Administração de Empresas</td></tr>
+      <tr><td>Site oficial</td><td>www.lojasdecastro.com.br</td></tr>
+      <tr><td>Repositório</td><td>github.com/luizdecaxtro/mentoria-mite-inov-educ</td></tr>
+      <tr><td>Duração</td><td>120 dias a partir da data de inscrição</td></tr>
+      <tr><td>Formato</td><td>100% online — acesso sob demanda (modelo Netflix)</td></tr>
+      <tr><td>Investimento</td><td>R$ 797,00 — pagamento único</td></tr>
+      <tr><td>Suporte</td><td>Assistente MIA — disponível 24h no site</td></tr>
+      <tr><td>Certificação</td><td>Certificado Digital automático ao atingir nota mínima 7,0</td></tr>
+    </table>
+
+    <h2>Público-alvo</h2>
+    <ul>
+      <li>Docentes e professores de todos os níveis de ensino</li>
+      <li>Gestores escolares e diretores de unidades educacionais</li>
+      <li>Coordenadores pedagógicos</li>
+      <li>Técnicos em educação das redes pública e privada</li>
+      <li>Estudantes de licenciatura e pedagogia</li>
+    </ul>
+  </div>
+
+  <!-- ══ SEÇÃO 2 ══ -->
+  <div class="section" id="s2">
+    <div class="section-header">
+      <div class="section-num">2</div>
+      <div>
+        <div class="section-title">Como o Sistema Funciona</div>
+        <div class="section-sub">Fluxo completo em 8 etapas</div>
+      </div>
+    </div>
+
+    <p>O MITE é um sistema de mentoria online <strong>totalmente automatizado</strong>, sem necessidade de intervenção humana para o funcionamento diário. Veja o fluxo completo:</p>
+
+    <div class="steps">
+      <div class="step"><div class="step-num">1</div><div class="step-body"><div class="step-title">Inscrição</div><div class="step-desc">Acesse a página de inscrição, preencha o formulário e crie sua senha de acesso pessoal.</div></div></div>
+      <div class="step"><div class="step-num">2</div><div class="step-body"><div class="step-title">Pagamento via InfinitePay</div><div class="step-desc">Redirecionamento automático para o checkout (R$ 797,00). Aceita Pix, cartão de crédito e boleto bancário.</div></div></div>
+      <div class="step"><div class="step-num">3</div><div class="step-body"><div class="step-title">Liberação de acesso</div><div class="step-desc">Após confirmação do pagamento, o acesso ao Ambiente de Aprendizagem é liberado automaticamente. Seus dados são salvos no banco alunos-mite.</div></div></div>
+      <div class="step"><div class="step-num">4</div><div class="step-body"><div class="step-title">Aprendizagem (Módulo 3)</div><div class="step-desc">Explore o catálogo de módulos em estilo Netflix: vídeos, artigos, podcasts e quizzes — no seu ritmo e quando quiser.</div></div></div>
+      <div class="step"><div class="step-num">5</div><div class="step-body"><div class="step-title">Gamificação</div><div class="step-desc">Acumule pontos XP, conquiste medalhas digitais e acompanhe seu posicionamento no ranking da turma.</div></div></div>
+      <div class="step"><div class="step-num">6</div><div class="step-body"><div class="step-title">Suporte via MIA</div><div class="step-desc">Use o chatbot MIA disponível 24h no site para tirar dúvidas sobre inovação, EdTech, metodologias e o funcionamento do curso.</div></div></div>
+      <div class="step"><div class="step-num">7</div><div class="step-body"><div class="step-title">Avaliação Final</div><div class="step-desc">Realize a avaliação de 30 questões objetivas dentro do prazo de 120 dias. Você tem até 3 tentativas iniciais.</div></div></div>
+      <div class="step"><div class="step-num">8</div><div class="step-body"><div class="step-title">Certificado Digital</div><div class="step-desc">Com nota igual ou superior a 7,0, seu Certificado Digital é emitido e verificável automaticamente.</div></div></div>
+    </div>
+  </div>
+
+  <!-- ══ SEÇÃO 3 ══ -->
+  <div class="section" id="s3">
+    <div class="section-header">
+      <div class="section-num">3</div>
+      <div>
+        <div class="section-title">Os 5 Módulos do Sistema</div>
+        <div class="section-sub">Descrição detalhada de cada componente</div>
+      </div>
+    </div>
+
+    <div class="mod-cards">
+      <div class="mod-card">
+        <div class="mod-card-num">MÓDULO 1</div>
+        <div class="mod-card-title">Inscrição de Alunos</div>
+        <div class="mod-card-desc">Porta de entrada do sistema. Cadastro, criação de senha e pagamento via InfinitePay.</div>
+        <span class="mod-card-tag">Acesso público</span>
+      </div>
+      <div class="mod-card">
+        <div class="mod-card-num">MÓDULO 2</div>
+        <div class="mod-card-title">Administração</div>
+        <div class="mod-card-desc">Painel exclusivo para administradores com CRUD completo de alunos e métricas.</div>
+        <span class="mod-card-tag">Restrito</span>
+      </div>
+      <div class="mod-card">
+        <div class="mod-card-num">MÓDULO 3</div>
+        <div class="mod-card-title">Ambiente de Aprendizagem</div>
+        <div class="mod-card-desc">Catálogo Netflix com 5 módulos temáticos, gamificação e ranking.</div>
+        <span class="mod-card-tag">Alunos ativos</span>
+      </div>
+      <div class="mod-card">
+        <div class="mod-card-num">MÓDULO 4</div>
+        <div class="mod-card-title">Assistente MIA</div>
+        <div class="mod-card-desc">Chatbot de IA integrado ao site lojasdecastro.com.br. Disponível 24h em todas as páginas.</div>
+        <span class="mod-card-tag">Sempre ativo</span>
+      </div>
+      <div class="mod-card">
+        <div class="mod-card-num">MÓDULO 5</div>
+        <div class="mod-card-title">Biblioteca Didática</div>
+        <div class="mod-card-desc">Manuais, e-books, guias de estudo, cadernos de exercícios e glossário.</div>
+        <span class="mod-card-tag">Alunos ativos</span>
+      </div>
+    </div>
+
+    <h2>Módulo 3 — Conteúdos temáticos</h2>
+    <p>Os 5 módulos temáticos são desbloqueados progressivamente, incentivando a conclusão sequencial:</p>
+    <ol>
+      <li><strong>Fundamentos da Inovação</strong> — conceitos, histórico e bases teóricas da inovação em educação</li>
+      <li><strong>Tecnologias Digitais na Sala de Aula</strong> — ferramentas práticas e metodologias ativas</li>
+      <li><strong>Gamificação na Educação</strong> — engajamento, mecânicas de jogo e aprendizagem ativa</li>
+      <li><strong>Inteligência Artificial na Educação</strong> — IA, chatbots e personalização do ensino</li>
+      <li><strong>Gestão e Avaliação da Inovação</strong> — métricas, dados e resultados mensuráveis</li>
+    </ol>
+
+    <h2>Sistema de gamificação</h2>
+    <ul>
+      <li>Cada <strong>conteúdo concluído</strong> vale +20 pontos XP</li>
+      <li>Cada <strong>quiz acertado</strong> vale +40 pontos XP</li>
+      <li>Cada <strong>módulo completo</strong> vale +60 pontos XP de bônus</li>
+      <li><strong>6 medalhas digitais</strong> desbloqueáveis ao longo do curso</li>
+      <li>5 níveis de progressão: <em>Iniciante → Aprendiz → Explorador → Inovador → Mestre</em></li>
+    </ul>
+
+    <div class="alert">
+      <div class="alert-title">ℹ Sobre o Módulo 4 — Chatbot</div>
+      Não existe um chatbot separado dentro do MITE. O suporte por inteligência artificial é feito pela <strong>MIA</strong> — assistente virtual integrada ao site lojasdecastro.com.br — disponível em todas as páginas, 24 horas por dia. Para acessá-la, clique no ícone de chat dourado no canto inferior direito de qualquer página do site.
+    </div>
+  </div>
+
+  <!-- ══ SEÇÃO 4 ══ -->
+  <div class="section" id="s4">
+    <div class="section-header">
+      <div class="section-num">4</div>
+      <div>
+        <div class="section-title">Avaliação Final e Certificação</div>
+        <div class="section-sub">Regras, tentativas e emissão do certificado</div>
+      </div>
+    </div>
+
+    <h2>Regras da avaliação</h2>
+    <table class="info-table">
+      <tr><td>Prazo</td><td>Disponível em até 120 dias após a data de inscrição</td></tr>
+      <tr><td>Formato</td><td>30 questões objetivas sobre inovação tecnológica em educação</td></tr>
+      <tr><td>Nota mínima</td><td>7,0 — equivale a acertar 21 das 30 questões</td></tr>
+      <tr><td>Tentativas</td><td>Até 3 tentativas iniciais</td></tr>
+      <tr><td>Nova oportunidade</td><td>Se não atingir 7,0: 30 dias adicionais para revisão e nova avaliação</td></tr>
+      <tr><td>Resultado</td><td>Divulgado imediatamente ao concluir a prova</td></tr>
+    </table>
+
+    <h2>Preparação recomendada</h2>
+    <ol>
+      <li>Conclua todos os 5 módulos temáticos do Ambiente de Aprendizagem</li>
+      <li>Refaça os quizzes de cada módulo até atingir 100% de acertos</li>
+      <li>Leia os Guias de Estudo dos módulos 1, 2 e 3 (Módulo 5)</li>
+      <li>Resolva os Cadernos de Exercícios Vol. 1 e 2</li>
+      <li>Faça o Simulado de Avaliação Final pelo menos uma vez</li>
+      <li>Use a MIA para esclarecer qualquer dúvida de conteúdo antes da prova</li>
+    </ol>
+
+    <h2>Certificado Digital</h2>
+    <table class="info-table">
+      <tr><td>Nome do certificado</td><td>Gestão da Inovação em Tecnologias da Educação</td></tr>
+      <tr><td>Emissor</td><td>Luiz de Castro — Projeto MITE</td></tr>
+      <tr><td>Emissão</td><td>Automática ao atingir nota mínima de 7,0</td></tr>
+      <tr><td>Verificação</td><td>Online, com código de autenticidade único</td></tr>
+      <tr><td>Formato</td><td>Digital — disponível para download e compartilhamento</td></tr>
+    </table>
+
+    <div class="highlight">Se após todas as tentativas você não atingir a nota mínima, entre em contato com a direção do programa através dos canais disponíveis em lojasdecastro.com.br.</div>
+  </div>
+
+  <!-- ══ SEÇÃO 5 ══ -->
+  <div class="section" id="s5">
+    <div class="section-header">
+      <div class="section-num">5</div>
+      <div>
+        <div class="section-title">Segurança do Sistema</div>
+        <div class="section-sub">Proteções implementadas e boas práticas</div>
+      </div>
+    </div>
+
+    <h2>Proteções implementadas</h2>
+    <ul>
+      <li>Todos os módulos protegidos por autenticação com senha pessoal</li>
+      <li>Banco de dados <strong>alunos-mite</strong> (Firebase) com acesso restrito e autenticação segura</li>
+      <li>Área administrativa com senha exclusiva de administrador</li>
+      <li>Certificados digitais emitidos com código de verificação automática</li>
+      <li>Dados pessoais tratados conforme a <strong>LGPD</strong> (Lei Geral de Proteção de Dados)</li>
+    </ul>
+
+    <h2>Boas práticas para o aluno</h2>
+    <ul>
+      <li>Nunca compartilhe sua senha de acesso com terceiros</li>
+      <li>Use uma senha forte: mínimo 8 caracteres, com letras maiúsculas, minúsculas, números e símbolos</li>
+      <li>Acesse sempre pelo site oficial: <strong>lojasdecastro.com.br</strong></li>
+      <li>Em caso de dúvida sobre e-mails recebidos, confirme a autenticidade pelo chat MIA</li>
+      <li>Não tente acessar o módulo de administração — acessos não autorizados são registrados</li>
+    </ul>
+  </div>
+
+  <!-- ══ SEÇÃO 6 ══ -->
+  <div class="section" id="s6">
+    <div class="section-header">
+      <div class="section-num">6</div>
+      <div>
+        <div class="section-title">Suporte e Contato</div>
+        <div class="section-sub">Como obter ajuda durante o curso</div>
+      </div>
+    </div>
+
+    <h2>Assistente MIA — Suporte 24h</h2>
+    <p>Para dúvidas sobre conteúdo, funcionamento do sistema, módulos e materiais, utilize a <strong>MIA</strong> — disponível a qualquer hora no site lojasdecastro.com.br.</p>
+    <ul>
+      <li>Clique no ícone de chat dourado (canto inferior direito) em qualquer página do site</li>
+      <li>Digite sua dúvida em linguagem natural — sem precisar de comandos especiais</li>
+      <li>A MIA responde em segundos, com base no conteúdo completo do curso MITE</li>
+      <li>Use a aba <strong>🎓 MITE</strong> para sugestões rápidas de perguntas sobre o programa</li>
+    </ul>
+
+    <h2>Contato com a direção</h2>
+    <p>Para situações que exigem intervenção humana — problemas técnicos não resolvidos, questões de certificação ou solicitações especiais — utilize os canais em:</p>
+    <div class="highlight" style="text-align:center;font-size:16px;font-style:normal;font-weight:600;">www.lojasdecastro.com.br</div>
+
+    <h2>Repositório do projeto</h2>
+    <p>Os arquivos do sistema MITE estão disponíveis no GitHub para fins de transparência e auditoria:</p>
+    <div class="highlight" style="text-align:center;font-style:normal;">github.com/luizdecaxtro/mentoria-mite-inov-educ</div>
+  </div>
+
+  <!-- ══ SEÇÃO 7 ══ -->
+  <div class="section" id="s7">
+    <div class="section-header">
+      <div class="section-num">7</div>
+      <div>
+        <div class="section-title">Glossário Rápido</div>
+        <div class="section-sub">Termos essenciais do curso</div>
+      </div>
+    </div>
+
+    <p>Os principais termos que você encontrará durante o programa MITE:</p>
+    <table class="gloss-table">
+      <thead><tr><th>Termo</th><th>Definição</th></tr></thead>
+      <tbody>
+        <tr><td>EdTech</td><td>Setor que aplica tecnologia para melhorar ou viabilizar a educação.</td></tr>
+        <tr><td>LMS</td><td>Learning Management System — plataforma digital de gestão de aprendizagem.</td></tr>
+        <tr><td>Gamificação</td><td>Uso de elementos de jogos (pontos, medalhas, rankings) em contextos educativos.</td></tr>
+        <tr><td>Metodologia ativa</td><td>Abordagem em que o aluno é protagonista do processo de aprendizagem.</td></tr>
+        <tr><td>Flipped classroom</td><td>Sala de aula invertida: teoria em casa, prática na escola com o professor.</td></tr>
+        <tr><td>IA na educação</td><td>Uso de inteligência artificial para personalizar e aprimorar o ensino.</td></tr>
+        <tr><td>Microlearning</td><td>Aprendizagem em pílulas de 2 a 10 minutos — vídeos curtos, flashcards.</td></tr>
+        <tr><td>Blended learning</td><td>Modalidade híbrida que combina ensino presencial e online.</td></tr>
+        <tr><td>BYOD</td><td>Política de uso de dispositivos pessoais dos alunos em sala de aula.</td></tr>
+        <tr><td>STEM/STEAM</td><td>Abordagem integrada de Ciências, Tecnologia, Engenharia, Artes e Matemática.</td></tr>
+        <tr><td>Learning analytics</td><td>Análise de dados de alunos para melhorar processos de ensino.</td></tr>
+        <tr><td>Trilha de aprendizagem</td><td>Sequência estruturada de conteúdos guiando o aluno a um objetivo.</td></tr>
+        <tr><td>MIA</td><td>Assistente virtual de IA dos programas de mentoria de Luiz de Castro.</td></tr>
+        <tr><td>alunos-mite</td><td>Banco de dados Firebase que armazena os registros de inscrição do MITE.</td></tr>
+        <tr><td>XP</td><td>Pontos de experiência acumulados no sistema de gamificação do curso.</td></tr>
+      </tbody>
+    </table>
+
+    <p style="margin-top:20px;">Para o glossário completo com 42 termos, acesse o <strong>Módulo 5 — Biblioteca de Materiais</strong> e clique na aba "Glossário".</p>
+  </div>
+
+</div>
+
+<!-- RODAPÉ -->
+<div class="doc-footer">
+  <p><strong style="color:#d4a030;">Projeto MITE</strong> — Mentoria de Inovação Tecnológica em Educação</p>
+  <p>Luiz de Castro · Mestre em Gestão e Administração de Empresas · <a href="https://www.lojasdecastro.com.br">lojasdecastro.com.br</a></p>
+  <p style="margin-top:8px;font-size:11px;">© 2025 · Todos os direitos reservados · Documento oficial do programa</p>
+</div>
+
+<!-- BOTÃO TOPO -->
+<div class="back-top" id="backTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#d4a030" stroke-width="2.5"><polyline points="18 15 12 9 6 15"/></svg>
+</div>
+
+<script>
+function setActive(el) {
+  document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
+  el.classList.add('active');
+}
+
+window.addEventListener('scroll', () => {
+  const bt = document.getElementById('backTop');
+  bt.classList.toggle('show', window.scrollY > 400);
+
+  // highlight nav ativo por scroll
+  const sections = document.querySelectorAll('.section');
+  sections.forEach(sec => {
+    const rect = sec.getBoundingClientRect();
+    if (rect.top <= 120 && rect.bottom >= 120) {
+      const id = sec.id;
+      document.querySelectorAll('.nav-link').forEach(l => {
+        l.classList.toggle('active', l.getAttribute('href') === '#' + id);
+      });
+    }
+  });
+});
+
+// Smooth scroll para links internos
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => {
+    e.preventDefault();
+    const target = document.querySelector(a.getAttribute('href'));
+    if (target) target.scrollIntoView({behavior: 'smooth', block: 'start'});
+  });
+});
+</script>
+</body>
+</html>
